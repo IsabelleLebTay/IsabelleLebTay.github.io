@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isabelle Lebeuf-Taylor — Quantitative Ecologist</title>
+<meta name="description" content="Quantitative ecologist. Bayesian hierarchical models, multi-scale analysis, and acoustic monitoring methods for boreal forest bird populations.">
+<link rel="icon" href="images/frog.png">
+<style>
+:root{
+  --bg:#fdfdfc; --surface:#ffffff; --text:#191b18; --muted:#5c625b;
+  --accent:#2f6b4f; --accent-soft:#eaf2ed; --border:#e4e5e0;
+  --code-bg:#f6f7f4; --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#131512; --surface:#191c18; --text:#e9eae6; --muted:#9ba199;
+    --accent:#83c4a0; --accent-soft:#1d2a23; --border:#2a2e28; --code-bg:#11140f;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.25;letter-spacing:-0.01em}
+h2{font-size:1.45rem;margin:0 0 .2rem}
+h3{font-size:1.08rem;margin:0 0 .35rem}
+code{font-family:var(--mono);font-size:.87em}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;gap:1.3rem;overflow-x:auto;padding-top:.7rem;padding-bottom:.7rem;
+  font-size:.86rem;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);white-space:nowrap}
+nav a:hover{color:var(--accent);text-decoration:none}
+
+/* ---------- hero ---------- */
+header{padding:3.2rem 0 2.4rem;border-bottom:1px solid var(--border)}
+.hero{display:flex;gap:1.6rem;align-items:flex-start;flex-wrap:wrap}
+.hero img{width:96px;height:auto;border-radius:10px;flex:none}
+.hero-body{flex:1;min-width:260px}
+h1{font-size:2.05rem;margin:0 0 .3rem}
+.tagline{font-size:1.05rem;color:var(--muted);margin:0 0 1rem;max-width:52ch}
+.links{display:flex;flex-wrap:wrap;gap:.45rem}
+.links a{display:inline-block;padding:.3rem .7rem;border:1px solid var(--border);
+  border-radius:999px;font-size:.84rem;background:var(--surface)}
+.links a:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:none}
+
+section{padding:2.9rem 0;border-bottom:1px solid var(--border)}
+.section-lead{color:var(--muted);margin:.1rem 0 1.5rem;max-width:66ch}
+
+/* ---------- methods table ---------- */
+.tablescroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:660px}
+th,td{text-align:left;padding:.62rem .85rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--muted);background:var(--accent-soft)}
+tbody tr:last-child td{border-bottom:none}
+td:first-child{font-weight:550}
+.stack{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+
+/* ---------- project cards ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:1.5rem 1.6rem;margin-bottom:1.3rem}
+.card > h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem}
+.badge{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
+  padding:.16rem .5rem;border-radius:5px;background:var(--accent-soft);color:var(--accent);
+  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+.venue{font-size:.85rem;color:var(--muted);margin:0 0 .9rem;font-style:italic}
+.card p{margin:.6rem 0}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.meta span,.meta a{font-size:.78rem;padding:.22rem .55rem;border-radius:6px;
+  border:1px solid var(--border);color:var(--muted);background:var(--bg)}
+.meta a{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
+.figrow{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0 .3rem}
+.figrow figure{flex:1 1 240px;margin:0}
+.figrow img{width:100%;height:auto;border-radius:8px;border:1px solid var(--border);display:block}
+figcaption{font-size:.78rem;color:var(--muted);margin-top:.35rem}
+
+/* ---------- code ---------- */
+details.code{margin-top:1.05rem;border:1px solid var(--border);border-radius:9px;
+  background:var(--code-bg);overflow:hidden}
+details.code summary{cursor:pointer;padding:.55rem .85rem;font-size:.83rem;color:var(--muted);
+  font-family:var(--mono);list-style:none;user-select:none}
+details.code summary::-webkit-details-marker{display:none}
+details.code summary::before{content:"▸ ";color:var(--accent)}
+details.code[open] summary::before{content:"▾ "}
+details.code summary:hover{color:var(--accent)}
+pre{margin:0;padding:.4rem .95rem 1rem;overflow-x:auto;font-family:var(--mono);
+  font-size:.79rem;line-height:1.55}
+.tok-com{color:var(--muted);font-style:italic}
+.tok-str{color:#b06a3b}
+.tok-num{color:#7a5cc0}
+.tok-kw{color:var(--accent);font-weight:600}
+@media (prefers-color-scheme:dark){.tok-str{color:#dba36c}.tok-num{color:#b39ae8}}
+
+/* ---------- draft placeholder ---------- */
+.draft{border:2px dashed color-mix(in srgb,var(--accent) 45%,transparent);
+  background:repeating-linear-gradient(45deg,transparent,transparent 9px,
+    color-mix(in srgb,var(--accent) 6%,transparent) 9px,
+    color-mix(in srgb,var(--accent) 6%,transparent) 18px)}
+.draft .badge{background:#fde9c8;color:#8a5a12;border-color:#e0b878}
+@media (prefers-color-scheme:dark){.draft .badge{background:#3a2c14;color:#e8b969;border-color:#6b5424}}
+.draft-note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--accent);
+  padding:.4rem 0 .4rem .8rem;margin:.9rem 0 0}
+
+/* ---------- software list ---------- */
+.tools{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.tool{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.05rem 1.15rem}
+.tool h3{font-size:.98rem;margin-bottom:.25rem}
+.tool p{margin:.3rem 0 .55rem;font-size:.89rem;color:var(--muted)}
+
+/* ---------- publications ---------- */
+ol.pubs{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.pubs li{counter-increment:p;position:relative;padding:0 0 1.05rem 2.1rem;
+  margin-bottom:1.05rem;border-bottom:1px solid var(--border);font-size:.94rem}
+ol.pubs li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+ol.pubs li::before{content:counter(p);position:absolute;left:0;top:.1rem;width:1.45rem;
+  height:1.45rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  font-size:.75rem;font-weight:700;display:grid;place-items:center}
+ol.pubs .authors{color:var(--muted)}
+ol.pubs strong{font-weight:600}
+.self{border-bottom:1.5px solid var(--accent)}
+
+footer{padding:2.6rem 0 3.4rem;font-size:.9rem;color:var(--muted)}
+footer a{font-weight:500}
+@media(max-width:560px){
+  body{font-size:16px} h1{font-size:1.7rem} .card{padding:1.2rem 1.1rem}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#methods">Methods</a>
+  <a href="#work">Selected work</a>
+  <a href="#software">Software</a>
+  <a href="#publications">Publications</a>
+  <a href="#data">Data &amp; code</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="hero">
+    <img src="images/web/headshot.jpg" alt="Isabelle Lebeuf-Taylor">
+    <div class="hero-body">
+      <h1>Isabelle Lebeuf-Taylor</h1>
+      <p class="tagline">Quantitative ecologist. I build hierarchical Bayesian and
+        multi-scale models that link bird populations to changing landscapes. A focus of my work is improving acoustic processing methods to tighten the estimated relationships between birds and their heterogeneous habitats.</p>
+      <div class="links">
+        <a href="mailto:lebeufta@ualberta.ca">lebeufta@ualberta.ca</a>
+        <a href="https://orcid.org/0000-0001-6809-7249">ORCID</a>
+        <a href="https://github.com/IsabelleLebTay">GitHub</a>
+        <a href="https://scholar.google.ca/citations?hl=en&amp;user=cqlPex8AAAAJ">Google Scholar</a>
+        <!-- TODO: drop your CV PDF at cv/Lebeuf-Taylor_CV.pdf — this link 404s until you do -->
+        <a href="cv/Lebeuf-Taylor_CV.pdf" data-todo="cv">CV (PDF)</a>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<!-- ===================== METHODS ===================== -->
+<section id="methods"><div class="wrap">
+  <h2>Methods at a glance</h2>
+  <p class="section-lead">Every method below is backed by code in a public repository and,
+    in most cases, an archived dataset.</p>
+
+  <div class="tablescroll"><table>
+    <thead><tr><th>Method</th><th>Applied to</th><th>Stack</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Bayesian multi-species dynamic occupancy, marginalised over latent state</td>
+        <td>6 species &times; 162 sites &times; 11 years of understory-protection monitoring</td>
+        <td class="stack">Stan, cmdstanr</td>
+      </tr>
+      <tr>
+        <td>Posterior projection of landscape habitat supply</td>
+        <td>Brown Creeper occupied-habitat equivalent under alternative harvest scenarios</td>
+        <td class="stack">R, posterior</td>
+      </tr>
+      <tr>
+        <td>Piecewise structural equation models</td>
+        <td>Direct vs. vegetation-mediated effects of stub retention on 4 species</td>
+        <td class="stack">R, piecewiseSEM</td>
+      </tr>
+      <tr>
+        <td>Negative-binomial GLMMs across a full scale grid (&asymp;15,000 fits)</td>
+        <td>Scale of effect for 5 landscape configuration metrics</td>
+        <td class="stack">R, glmmTMB</td>
+      </tr>
+      <tr>
+        <td>Hierarchical GAMs with simulation-based derivative confidence intervals</td>
+        <td>Detecting domains of scale from first-derivative transitions</td>
+        <td class="stack">R, mgcv, marginaleffects</td>
+      </tr>
+      <tr>
+        <td>Two-stage hurdle boosted regression trees and hurdle-BART</td>
+        <td>Predicting expert-annotated bird counts from classifier score distributions <em>(in prep)</em></td>
+        <td class="stack">R, gbm, python, pymc-bart</td>
+      </tr>
+      <tr>
+        <td>Sound attenuation modelling &amp; amplitude-based distance truncation</td>
+        <td>Standardising the sampled area of acoustic surveys across forest conditions</td>
+        <td class="stack">R, Python</td>
+      </tr>
+      <tr>
+        <td>ROC-AUC and precision&ndash;recall threshold selection</td>
+        <td>Species-specific confidence cutoffs for a deep-learning acoustic classifier</td>
+        <td class="stack">R, pROC</td>
+      </tr>
+      <tr>
+        <td>Convergence and predictive diagnostics (R&#770;, ESS, LOO-PSIS, posterior checks)</td>
+        <td>All Bayesian models</td>
+        <td class="stack">posterior, loo</td>
+      </tr>
+      <tr>
+        <td>Landscape metrics computed at 232 nested extents per site</td>
+        <td>Edge density, PAFRAC, core-area CV, contagion, Shannon diversity</td>
+        <td class="stack">R, landscapemetrics, terra</td>
+      </tr>
+      <tr>
+        <td>Geospatial analysis and site screening</td>
+        <td>20,000+ monitoring sites filtered for interior-forest conditions</td>
+        <td class="stack">Python, geopandas</td>
+      </tr>
+      <tr>
+        <td>Package, tooling, and interface development</td>
+        <td>Reusable software for acoustic and geospatial workflows</td>
+        <td class="stack">Python, R, C</td>
+      </tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- ===================== SELECTED WORK ===================== -->
+<section id="work"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="section-lead">Each entry
+    states the inferential problem, the model built to solve it, and what it changed.</p>
+
+  <!-- 1. dynamic occupancy -->
+  <article class="card">
+    <h3>Multi-species dynamic occupancy in Stan <span class="badge">Under review</span></h3>
+    <p class="venue">Lebeuf-Taylor, Hart, Habib &amp; Bayne — <em>Ecological Applications</em></p>
+
+    <p><strong>The problem.</strong> Eleven years of autonomous recordings from 162 sites in
+      54 block treatments, but sites were not visited every year and detection is imperfect
+      and species-specific. Estimating whether understory-protection harvest actually retains
+      old-forest songbirds requires separating occupancy dynamics from detection, across
+      irregular survey intervals, for six species.</p>
+
+    <p><strong>The model.</strong> A Bayesian multi-species dynamic occupancy model estimating
+      initial occupancy, colonisation, and persistence with treatment-specific time-since-harvest
+      effects, distance-to-edge effects, cluster random effects, and treatment-specific temporal
+      random walks. Species parameters are partially pooled through community-level hyperpriors,
+      and understory height enters as a covariate on the treated sites only.</p>
+
+    <p>The latent occupancy state is <em>marginalised out</em> with a forward algorithm rather
+      than sampled, which lets Stan's gradient-based sampler run on a discrete-state model. Gaps
+      between surveys are handled by composing the annual transition matrices into a single
+      compound transition over the missing years — so an unvisited year costs nothing in bias.</p>
+
+    <details class="code">
+      <summary>dynocc_multispecies.stan — compound transition &amp; forward recursion</summary>
+      <pre><code class="lang-stan">// Compose annual transitions across unsurveyed years into one transition matrix
+for (t in (yr_prev + 1):yr) {
+  real phi_t = inv_logit(alpha_phi[sp] + beta_tsh_phi[sp, trt] * tsh[s, t]
+                         + beta_dte[sp, trt] * dte[s]
+                         + species_year_effect_phi[sp, trt, t]
+                         + cluster_effect[sp, clust]);
+  real gam_t = inv_logit(alpha_gam[sp] + beta_tsh_gam[sp, trt] * tsh[s, t]
+                         + beta_dte[sp, trt] * dte[s]
+                         + species_year_effect_gam[sp, trt, t]
+                         + cluster_effect[sp, clust]);
+
+  array[2, 2] real log_trans_t;
+  log_trans_t[1, 1] = log1m(gam_t);   log_trans_t[1, 2] = log(gam_t);
+  log_trans_t[2, 1] = log1m(phi_t);   log_trans_t[2, 2] = log(phi_t);
+
+  for (i in 1:2) for (j in 1:2)
+    log_trans_new[i, j] = log_sum_exp(log_trans_compound[i, 1] + log_trans_t[1, j],
+                                      log_trans_compound[i, 2] + log_trans_t[2, j]);
+  log_trans_compound = log_trans_new;
+}
+
+// Forward recursion: marginalise the latent occupancy state
+log_forward_new[1] = log_sum_exp(log_forward[1] + log_trans_compound[1, 1],
+                                 log_forward[2] + log_trans_compound[2, 1]) + log_p_data_z0;
+log_forward_new[2] = log_sum_exp(log_forward[1] + log_trans_compound[1, 2],
+                                 log_forward[2] + log_trans_compound[2, 2]) + log_p_data_z1;
+
+target += log_sum_exp(log_forward[1], log_forward[2]);</code></pre>
+    </details>
+
+    <div class="figrow">
+      <figure>
+        <img src="images/web/up-occupancy-trajectories.jpg" alt="Posterior occupancy trajectories by treatment for six songbird species, 2015–2025">
+        <figcaption>Posterior occupancy trajectories, 2015&ndash;2025, for each species under old forest
+          (OF), understory protection (UP), and conventional low-retention harvest (CLH). Bands are
+          95% credible intervals. Brown Creeper (BRCR) declines across all treatments; Winter Wren
+          (WIWR) converges; Tennessee Warbler (TEWA) tracks old forest closely under UP.</figcaption>
+      </figure>
+    </div>
+
+    <p style="margin-top:1.1rem"><strong>From posterior to policy.</strong> The fitted model is
+      pushed forward into a habitat-accounting simulation: expected occupied-habitat equivalent
+      for Brown Creeper is projected across the managed landbase under alternative
+      understory-protection implementation scenarios, propagating full posterior uncertainty
+      rather than plugging in point estimates. This turns an occupancy model into a number a
+      forest manager can plan against.</p>
+
+    <div class="figrow">
+      <figure style="max-width:460px">
+        <img src="images/web/up-habitat-supply.jpg" alt="Projected Brown Creeper occupied habitat under three harvest scenarios">
+        <figcaption>Brown Creeper occupied-habitat equivalent projected over 22 years under current
+          practice (S1), no understory protection (S2), and maximum implementation (S3).</figcaption>
+      </figure>
+    </div>
+
+    <div class="meta">
+      <a href="https://github.com/IsabelleLebTay/UP-supports-songbirds">Code</a>
+      <a href="https://doi.org/10.5683/SP3/OZUBY9">Data (Borealis)</a>
+      <span>Stan · cmdstanr · loo</span>
+      <span>162 sites · 2015–2025</span>
+    </div>
+  </article>
+
+  <!-- 2. SEM -->
+  <article class="card">
+    <h3>Structural equation models for mediated effects <span class="badge">Published 2026</span></h3>
+    <p class="venue">Lebeuf-Taylor, Dhami &amp; Bayne — <em>Forest Ecology and Management</em></p>
+
+    <p><strong>The problem.</strong> Stub retention could affect birds directly (structure they
+      use) or indirectly (by changing the vegetation that regrows). A regression of activity on
+      treatment cannot tell these apart, and conflating them gives the wrong management advice.</p>
+
+    <p><strong>The model.</strong> Piecewise structural equation models decomposing the total
+      effect of stubbing into a direct path and vegetation-mediated paths, fitted for four
+      open-canopy species: Lincoln's Sparrow, Dark-eyed Junco, Alder Flycatcher, and
+      Clay-colored Sparrow. Upstream of the SEM sits a full measurement pipeline — HawkEars
+      deep-learning detection, ROC-AUC threshold selection at 90% recall, RMS-amplitude
+      extraction, and amplitude-based distance truncation — so the response variable is a
+      vocal-activity rate measured over a known and constant area.</p>
+
+    <div class="figrow">
+      <figure>
+        <img src="images/web/stb-sem-paths.jpg" alt="Fitted structural equation model paths for four songbird species">
+        <figcaption>Fitted path structures per species. Stubbing (orange) reaches vocal activity
+          (green) both directly and through vegetation mediators (purple) — shrub cover, grass&ndash;forb
+          cover, leaf litter, coarse woody debris — with day of year as a nuisance path (grey).
+          The mediator set that survives differs by species.</figcaption>
+      </figure>
+    </div>
+
+    <p><strong>The finding.</strong> Benefits of stub retention for open-canopy songbirds were
+      limited over the short term, and what effect existed ran largely through vegetation
+      rather than the stubs themselves.</p>
+
+    <div class="meta">
+      <a href="https://doi.org/10.1016/j.foreco.2026.124022">Paper</a>
+      <a href="https://github.com/IsabelleLebTay/stubbing-songbird-vocal-activity">Code</a>
+      <a href="https://doi.org/10.5683/SP3/KCEUFD">Data (Borealis)</a>
+      <span>R · piecewiseSEM · Python</span>
+    </div>
+  </article>
+
+  <!-- 3. multi-scale -->
+  <article class="card">
+    <h3>Finding the scale of effect — and the domains between them <span class="badge">Published 2026</span></h3>
+    <p class="venue">Lebeuf-Taylor, Martínez Lanfranco &amp; Bayne — <em>Landscape Ecology</em></p>
+
+    <p><strong>The problem.</strong> "Scale of effect" analyses normally fix the response extent
+      and search over landscape extents. But if the radius at which you measure richness is
+      itself arbitrary, the answer you get is an artefact of that choice. The honest version of
+      the question is two-dimensional.</p>
+
+    <p><strong>The model.</strong> Negative-binomial GLMMs fitted across the full grid of 13
+      response extents (50–350 m, using sound-level truncation to set the sampled radius) &times;
+      232 landscape extents (50–500 m in 2 m steps) &times; 5 configuration metrics — roughly
+      15,000 model fits, with additive, interactive, and polynomial fixed-effect structures
+      compared by likelihood-ratio test at each cell.</p>
+
+    <p>The optimal landscape extents are then modelled as a smooth function of response extent
+      using a hierarchical GAM with a factor-smooth basis per metric. Domain boundaries are
+      identified where the first derivative of that smooth departs from zero, with confidence
+      intervals obtained by simulating from the posterior of the fitted GAM rather than relying
+      on asymptotics.</p>
+
+    <div class="figrow">
+      <figure style="max-width:620px">
+        <img src="images/web/scale-effect-surfaces.jpg" alt="Effect-size response surfaces across landscape and response extent for five configuration metrics">
+        <figcaption>The full two-dimensional problem: effect size across every combination of
+          landscape extent and response extent, for each configuration metric. Dotted ridgelines
+          trace the scale of effect. Collapsing either axis to a single value — the conventional
+          approach — reads one slice of these surfaces and calls it the answer.</figcaption>
+      </figure>
+    </div>
+
+    <div class="figrow">
+      <figure>
+        <img src="images/web/scale-domains.jpg" alt="HGAM fits of optimal landscape extent against response extent with domain boundaries">
+        <figcaption>HGAM fits of optimal landscape extent against response extent, with domain
+          boundaries (dotted) located where the first derivative departs from zero. Edge density
+          scales linearly; the others break into distinct domains.</figcaption>
+      </figure>
+    </div>
+
+    <details class="code">
+      <summary>2_scale_domains.Rmd — HGAM and simulation-based derivatives</summary>
+      <pre><code class="lang-r">hgam_model <- gam(
+  landscape_extent ~ s(response_extent, by = landscape_metric, bs = "fs", m = 2, k = 4) +
+    s(landscape_metric, bs = "re"),
+  data = long_df
+)
+
+# Finite-difference derivatives evaluated over posterior simulations of the smooth
+first_derivative  <- (pred_p_eps - pred_m_eps) / (2 * eps)
+second_derivative <- (pred_p_eps - 2 * pred_original + pred_m_eps) / (eps^2)
+
+newdat$first_deriv_median <- apply(first_derivative, 1, median)
+newdat$first_deriv_lower  <- apply(first_derivative, 1, quantile, 0.025)
+newdat$first_deriv_upper  <- apply(first_derivative, 1, quantile, 0.975)
+
+# Domain transitions: where the derivative CI excludes zero on both sides</code></pre>
+    </details>
+
+    <div class="meta">
+      <a href="https://doi.org/10.1007/s10980-026-02341-y">Paper</a>
+      <a href="https://github.com/IsabelleLebTay/boreal-songbird-scale-heterogeneity">Code</a>
+      <a href="https://doi.org/10.5683/SP3/RZ5DUQ">Data (Borealis)</a>
+      <span>392 sites · 2014–2023</span>
+    </div>
+  </article>
+
+  <!-- 4. ML — song score -->
+  <article class="card">
+    <h3>Predicting bird counts from classifier score distributions <span class="badge">In prep</span></h3>
+    <p class="venue">Lebeuf-Taylor, Knight &amp; Bayne — targeting <em>Methods in Ecology and Evolution</em></p>
+
+    <p><strong>The problem.</strong> Acoustic classifiers like HawkEars and BirdNET turn raw audio
+      into scored detections cheaply, but converting those scores into <em>count</em> responses
+      still requires a human to validate them. Published guidance asks for 15–50% of detections
+      validated for vocal activity rate, or several hundred validated detections per species.
+      Validation effort scales with data volume, so count-based analyses stay small while the
+      archives keep growing. That is the bottleneck.</p>
+
+    <p><strong>The idea.</strong> A confidence threshold throws away almost everything the
+      classifier computed. Instead, treat the <em>entire score distribution</em> for a recording
+      as the predictor set and learn the mapping to expert-annotated truth directly — never
+      validating individual detections at all. Predictors are organised in blocks: score summaries
+      (max, median, variance, CV), score-bin counts describing the shape of the distribution,
+      amplitude-weighted scores that separate loud from quiet high-confidence hits, ecoacoustic
+      indices and equipment identity, and the timing and spacing of detection windows.</p>
+
+    <p><strong>The models.</strong> 5,016 one-minute Ovenbird recordings, each exhaustively
+      annotated — every vocalisation tagged and every individual singer tracked. 78% contain no
+      Ovenbird and the positive counts are right-skewed, so the zero boundary is modelled
+      separately from the counts: a single-stage Poisson BRT as an operational benchmark, a
+      two-stage <strong>hurdle-BRT</strong> (classification BRT for zero/non-zero, regression BRT
+      for counts conditional on non-zero), and a <strong>hurdle-BART</strong> carrying full
+      prediction uncertainty. Grouped outer cross-validation holds out whole sites, so minutes
+      from the same recording can never straddle the train/test split.</p>
+
+    <p><strong>The results.</strong> The selected hurdle-BRT predicted held-out vocal activity at
+      r = 0.89, with 93% zero/non-zero classification accuracy and RMSE 1.1; the positive-count
+      correlation was 0.77 (0.76 for the hurdle-BART). The two models agree on accuracy — but the
+      BART's posterior flags systematic underprediction at high counts, which is exactly the point:
+      it identifies the recordings where the automated prediction should not be trusted, so human
+      effort can be spent only there.</p>
+
+    <p><strong>A deliberate constraint.</strong> Latitude, longitude, date, and time of day are
+      excluded from the primary predictor set even though they improve within-dataset fit. Including
+      them lets the model learn the calibration population's ecology rather than the general
+      classifier-to-truth relationship — which would defeat the purpose, since the whole point is to
+      apply the trained model to new repositories from different years, regions, and designs.</p>
+
+    <div class="meta">
+      <span>R · gbm · dbarts</span>
+      <span>HawkEars v2.0</span>
+      <span>5,016 annotated recordings</span>
+      <span>Manuscript in preparation</span>
+    </div>
+  </article>
+
+  <!-- 5. truncation -->
+  <article class="card">
+    <h3>Making acoustic surveys comparable across forest conditions <span class="badge">Published 2025</span></h3>
+    <p class="venue">Lebeuf-Taylor, Knight &amp; Bayne — <em>Ornithological Applications</em> 127(1)</p>
+
+    <p><strong>The problem.</strong> A microphone in an open harvested stand hears much further
+      than one under closed canopy. Unlimited-radius acoustic counts therefore sample different
+      areas at different sites, and comparing them confounds the treatment effect with the
+      sampled area — the exact confound present in most retention studies.</p>
+
+    <p><strong>The method.</strong> Model how song amplitude attenuates with distance as a
+      function of forest structure and song frequency, invert that relationship to estimate the
+      distance of each detection from its measured amplitude, then truncate to a fixed radius
+      held constant across all sites.</p>
+
+    <div class="figrow">
+      <figure>
+        <img src="images/web/truncation-uneven-sample.jpg" alt="Unequal effective detection radii across sites">
+        <figcaption>Unlimited-radius surveys sample unequal areas across stand types.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/web/sound-distance.jpg" alt="Sound attenuation with distance">
+        <figcaption>Amplitude&ndash;distance relationships underpinning the truncation.</figcaption>
+      </figure>
+    </div>
+
+    <p><strong>Why it matters.</strong> The analytical choice changed the conclusion. Under
+      unlimited-distance surveys, retained trees appeared to have a negligible effect on bird
+      abundance; after truncation, the importance of retention for forest birds was clear.</p>
+
+    <div class="figrow">
+      <figure>
+        <img src="images/web/truncation-before.jpg" alt="Before truncation">
+        <figcaption><strong>A.</strong> Before truncation — no detectable response.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/web/truncation-after.jpg" alt="After truncation">
+        <figcaption><strong>B.</strong> After truncation — the response is revealed.</figcaption>
+      </figure>
+    </div>
+
+    <div class="meta">
+      <a href="https://doi.org/10.1093/ornithapp/duae055">Paper</a>
+      <a href="https://github.com/IsabelleLebTay/Limited-amplitude">Python package</a>
+      <a href="1.%20Scripts/python/edr_curves_theory.ipynb">Attenuation theory</a>
+      <a href="1.%20Scripts/python/distance_truncation.ipynb">Truncation notebook</a>
+    </div>
+  </article>
+
+</div></section>
+
+<!-- ===================== SOFTWARE ===================== -->
+<section id="software"><div class="wrap">
+  <h2>Software &amp; tools</h2>
+  <p class="section-lead">Packages, interfaces, and utilities I have written to make the analyses
+    above reproducible — and reusable by other people.</p>
+
+  <!-- ============================================================
+       HIDDEN: Geofetch / SyncroSim JS API.
+       Withheld pending written permission from ApexRMS.
+       To restore: delete this comment wrapper, fill in the description,
+       and add the architecture diagram.
+
+  <article class="card" style="margin-bottom:1.6rem">
+    <h3>Geofetch &amp; SyncroSim web API</h3>
+    <p class="venue">Developed for ApexRMS &middot; not publicly released</p>
+    <p>TODO: description of what Geofetch fetches and hands to SyncroSim, what the
+       JavaScript API exposes and who calls it, and how the two relate.</p>
+    <p>TODO: architecture diagram.</p>
+  </article>
+
+       ============================================================ -->
+
+  <div class="tools">
+    <div class="tool">
+      <h3>limited-amplitude</h3>
+      <p>Python package applying amplitude-based distance truncation to acoustic bird detections.
+        Maps species to calibrated reference species, estimates detection distance from RMS dBFS
+        while accounting for recorder model and canopy openness, and returns zero-filled
+        occurrence or count matrices ready for modelling.</p>
+      <a href="https://github.com/IsabelleLebTay/Limited-amplitude">Repository →</a>
+    </div>
+
+    <div class="tool">
+      <h3>HawkEars validation interface</h3>
+      <p>Interactive Jupyter tools for validating deep-learning acoustic detections: stratified
+        sampling across confidence bins, dual-channel spectrograms with adjustable dynamic range,
+        audio playback, keyboard-driven labelling, auto-save with session resumption, and
+        per-species precision summaries. Includes a bounding-box drawing tool for extracting
+        time&ndash;frequency coordinates.</p>
+      <a href="https://github.com/IsabelleLebTay/HawkEars-validation-interface">Repository →</a>
+    </div>
+
+    <div class="tool">
+      <h3>wac2wav</h3>
+      <p>A more usable command-line converter for Wildlife Acoustics' proprietary WAC format,
+        written in C. Makes audio from older recorder generations accessible to modern pipelines.</p>
+      <a href="https://github.com/IsabelleLebTay/wac2wav">Repository →</a>
+    </div>
+
+    <div class="tool">
+      <h3>Habitat Representativeness Index</h3>
+      <p>Gini-index based measure of how representative a set of monitoring sites is of the
+        habitat available across a landscape, with a reproducible Quarto workflow.</p>
+      <a href="https://github.com/IsabelleLebTay/Habitat-Representativeness-Index">Repository →</a>
+    </div>
+
+    <div class="tool">
+      <h3>Epicollect5 batch downloader</h3>
+      <p>Script wrapping the Epicollect5 API to batch-download field photographs, replacing a
+        manual one-at-a-time workflow across a field season.</p>
+      <a href="1.%20Scripts/python/Epicollect_media_request.py">Script →</a>
+    </div>
+
+    <div class="tool">
+      <h3>pysyncrosim (fork)</h3>
+      <p>Fork of the Python interface to SyncroSim, extended while developing spatial modelling
+        workflows with ApexRMS.</p>
+      <a href="https://github.com/IsabelleLebTay/pysyncrosim2fork">Repository →</a>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<section id="publications"><div class="wrap">
+  <h2>Publications</h2>
+  <ol class="pubs">
+    <li>
+      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Knight, E., &amp; Bayne, E.</span>
+      <em>(in preparation)</em>.
+      <strong>Using acoustic classifier score distributions to estimate bird vocal activity.</strong>
+      Targeting <em>Methods in Ecology and Evolution</em>.
+    </li>
+    <li>
+      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Hart, T., Habib, T., &amp; Bayne, E.</span>
+      <em>(under review)</em>.
+      <strong>Understory protection harvest supports forest songbirds over time but does not
+      replace old forest for sensitive species.</strong>
+      <em>Ecological Applications</em>.
+      <a href="https://github.com/IsabelleLebTay/UP-supports-songbirds">Code</a> ·
+      <a href="https://doi.org/10.5683/SP3/OZUBY9">Data</a>
+    </li>
+    <li>
+      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Martínez Lanfranco, J. A., &amp; Bayne, E.</span>
+      (2026).
+      <strong>Configurational heterogeneity drives songbird diversity at distinct spatial scales
+      in managed boreal forests.</strong>
+      <em>Landscape Ecology</em>.
+      <a href="https://doi.org/10.1007/s10980-026-02341-y">10.1007/s10980-026-02341-y</a>
+    </li>
+    <li>
+      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Dhami, B., &amp; Bayne, E.</span>
+      (2026).
+      <strong>Limited short-term benefits of stub retention for open-canopy songbirds in
+      foothills forests.</strong>
+      <em>Forest Ecology and Management</em>.
+      <a href="https://doi.org/10.1016/j.foreco.2026.124022">10.1016/j.foreco.2026.124022</a>
+    </li>
+    <li>
+      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Knight, E., &amp; Bayne, E.</span>
+      (2025).
+      <strong>Improving bird abundance estimates in harvested forests with retention by limiting
+      detection radius through sound truncation.</strong>
+      <em>Ornithological Applications</em>, 127(1).
+      <a href="https://doi.org/10.1093/ornithapp/duae055">10.1093/ornithapp/duae055</a>
+    </li>
+  </ol>
+  <!-- TODO: add earlier publications, book chapters, or reports if you want the list complete -->
+</div></section>
+
+<!-- ===================== DATA & CODE ===================== -->
+<section id="data"><div class="wrap">
+  <h2>Data &amp; code availability</h2>
+  <p class="section-lead">I write analyses to be rerun by someone else. Each project ships
+    numbered scripts in execution order, a README documenting every file and variable, and an
+    archived dataset with a DOI.</p>
+  <div class="tablescroll"><table>
+    <thead><tr><th>Project</th><th>Code</th><th>Archived data</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Understory protection &amp; forest songbirds</td>
+        <td><a href="https://github.com/IsabelleLebTay/UP-supports-songbirds">GitHub</a></td>
+        <td><a href="https://doi.org/10.5683/SP3/OZUBY9">10.5683/SP3/OZUBY9</a></td>
+      </tr>
+      <tr>
+        <td>Configurational heterogeneity &amp; scale domains</td>
+        <td><a href="https://github.com/IsabelleLebTay/boreal-songbird-scale-heterogeneity">GitHub</a></td>
+        <td><a href="https://doi.org/10.5683/SP3/RZ5DUQ">10.5683/SP3/RZ5DUQ</a></td>
+      </tr>
+      <tr>
+        <td>Stub retention &amp; vocal activity</td>
+        <td><a href="https://github.com/IsabelleLebTay/stubbing-songbird-vocal-activity">GitHub</a></td>
+        <td><a href="https://doi.org/10.5683/SP3/KCEUFD">10.5683/SP3/KCEUFD</a></td>
+      </tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer id="contact"><div class="wrap">
+  <p><strong>Isabelle Lebeuf-Taylor</strong><br>
+     Department of Biological Sciences, University of Alberta<br>
+     <a href="mailto:lebeufta@ualberta.ca">lebeufta@ualberta.ca</a> ·
+     <a href="https://orcid.org/0000-0001-6809-7249">ORCID 0000-0001-6809-7249</a> ·
+     <a href="https://github.com/IsabelleLebTay">github.com/IsabelleLebTay</a></p>
+</div></footer>
+
+<script>
+// Minimal, dependency-free syntax highlighting for the Stan and R excerpts.
+(function () {
+  var KEYWORDS = {
+    stan: /\b(data|parameters|transformed|model|generated|quantities|functions|real|int|array|vector|matrix|for|in|if|else|while|return|target|lower|upper|print|reject)\b/,
+    r:    /\b(function|if|else|for|in|while|return|TRUE|FALSE|NULL|NA|library|apply|median|quantile|gam|s|data)\b/
+  };
+  var esc = function (s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  };
+
+  document.querySelectorAll("pre code[class^='lang-']").forEach(function (el) {
+    var lang = el.className.replace("lang-", "");
+    var kw = KEYWORDS[lang];
+    if (!kw) return;
+
+    // One combined pass so tokens never nest or re-match.
+    var re = new RegExp(
+      "(\\/\\/[^\\n]*|#[^\\n]*)" +          // 1 comment
+      "|(\"(?:[^\"\\\\]|\\\\.)*\")" +       // 2 string
+      "|(\\b\\d+(?:\\.\\d+)?\\b)" +         // 3 number
+      "|" + kw.source,                       // 4 keyword
+      "g"
+    );
+
+    var src = el.textContent, out = "", last = 0, m;
+    while ((m = re.exec(src)) !== null) {
+      out += esc(src.slice(last, m.index));
+      var cls = m[1] ? "tok-com" : m[2] ? "tok-str" : m[3] ? "tok-num" : "tok-kw";
+      out += '<span class="' + cls + '">' + esc(m[0]) + "</span>";
+      last = m.index + m[0].length;
+    }
+    out += esc(src.slice(last));
+    el.innerHTML = out;
+  });
+})();
+</script>
+</body>
+</html>
