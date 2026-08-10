@@ -12,7 +12,7 @@ acoustic monitoring methods for boreal forest bird populations.
 | `index.html` | The entire site. Self-contained: HTML, CSS, and a small syntax highlighter in one file, no build step and no dependencies. |
 | `images/` | Figures used on the page. |
 | `1. Scripts/` | Standalone notebooks and scripts linked from the site (attenuation theory, distance truncation, Epicollect5 API). |
-| `cv/` | CV PDF linked from the header. |
+| `ILT_Compact_professional_cv.pdf` | CV PDF linked from the header. |
 
 ## Editing
 
