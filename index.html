@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isabelle Lebeuf-Taylor — Quantitative Ecologist</title>
-<meta name="description" content="Quantitative ecologist. Bayesian hierarchical models, multi-scale analysis, and acoustic monitoring methods for boreal forest bird populations.">
+<meta name="description" content="Quantitative ecologist studying bird populations in changing boreal forests using Bayesian models, multi-scale analysis, and acoustic monitoring.">
 <link rel="icon" href="images/frog.png">
 <style>
 :root{
@@ -150,8 +150,10 @@ footer a{font-weight:500}
     <img src="images/web/headshot.jpg" alt="Isabelle Lebeuf-Taylor">
     <div class="hero-body">
       <h1>Isabelle Lebeuf-Taylor</h1>
-      <p class="tagline">Quantitative ecologist. I build hierarchical Bayesian and
-        multi-scale models that link bird populations to changing landscapes. A focus of my work is improving acoustic processing methods to tighten the estimated relationships between birds and their heterogeneous habitats.</p>
+      <p class="tagline">I am a quantitative ecologist studying how bird populations respond
+        to changing boreal forests. I build hierarchical Bayesian and multi-scale models, and I
+        develop acoustic methods that make bird surveys more comparable across habitats. I like
+        birds, stats, and coding.</p>
       <div class="links">
         <a href="mailto:lebeufta@ualberta.ca">lebeufta@ualberta.ca</a>
         <a href="https://orcid.org/0000-0001-6809-7249">ORCID</a>
@@ -167,8 +169,8 @@ footer a{font-weight:500}
 <!-- ===================== METHODS ===================== -->
 <section id="methods"><div class="wrap">
   <h2>Methods at a glance</h2>
-  <p class="section-lead">Every method below is backed by code in a public repository and,
-    in most cases, an archived dataset.</p>
+  <p class="section-lead">These are the methods I use most often. The code is public, and most
+    projects also have an archived dataset.</p>
 
   <div class="tablescroll"><table>
     <thead><tr><th>Method</th><th>Applied to</th><th>Stack</th></tr></thead>
@@ -240,30 +242,28 @@ footer a{font-weight:500}
 <!-- ===================== SELECTED WORK ===================== -->
 <section id="work"><div class="wrap">
   <h2>Selected work</h2>
-  <p class="section-lead">Each entry
-    states the inferential problem, the model built to solve it, and what it changed.</p>
+  <p class="section-lead">A few questions I have been working on.</p>
 
   <!-- 1. dynamic occupancy -->
   <article class="card">
-    <h3>Multi-species dynamic occupancy in Stan <span class="badge">Under review</span></h3>
+    <h3>Do understory-protection harvests support forest songbirds? <span class="badge">Under review</span></h3>
     <p class="venue">Lebeuf-Taylor, Hart, Habib &amp; Bayne — <em>Ecological Applications</em></p>
 
-    <p><strong>The problem.</strong> Eleven years of autonomous recordings from 162 sites in
-      54 block treatments, but sites were not visited every year and detection is imperfect
-      and species-specific. Estimating whether understory-protection harvest actually retains
-      old-forest songbirds requires separating occupancy dynamics from detection, across
-      irregular survey intervals, for six species.</p>
+    <p><strong>The question.</strong> We have eleven years of autonomous recordings from 162 sites
+      across 54 harvest blocks, but not every site was visited every year and detectability varies
+      among species. We wanted to know whether understory-protection harvest maintains old-forest
+      songbirds over time. That meant separating changes in occupancy from missed detections for
+      six species while accounting for irregular survey intervals.</p>
 
-    <p><strong>The model.</strong> A Bayesian multi-species dynamic occupancy model estimating
-      initial occupancy, colonisation, and persistence with treatment-specific time-since-harvest
-      effects, distance-to-edge effects, cluster random effects, and treatment-specific temporal
-      random walks. Species parameters are partially pooled through community-level hyperpriors,
-      and understory height enters as a covariate on the treated sites only.</p>
+    <p><strong>What I did.</strong> I built a Bayesian multi-species dynamic occupancy model in
+      Stan. It estimates initial occupancy, colonisation, and persistence, with effects of time
+      since harvest, distance to edge, site clusters, and temporal variation. Community-level
+      hyperpriors partially pool information across species, and understory height enters only for
+      treated sites.</p>
 
-    <p>The latent occupancy state is <em>marginalised out</em> with a forward algorithm rather
-      than sampled, which lets Stan's gradient-based sampler run on a discrete-state model. Gaps
-      between surveys are handled by composing the annual transition matrices into a single
-      compound transition over the missing years — so an unvisited year costs nothing in bias.</p>
+    <p>Because Stan cannot sample discrete latent states, I marginalised occupancy with a forward
+      algorithm. Composing annual transition matrices across years without surveys lets the model
+      handle irregular intervals directly.</p>
 
     <details class="code">
       <summary>dynocc_multispecies.stan — compound transition &amp; forward recursion</summary>
@@ -307,12 +307,10 @@ target += log_sum_exp(log_forward[1], log_forward[2]);</code></pre>
       </figure>
     </div>
 
-    <p style="margin-top:1.1rem"><strong>From posterior to policy.</strong> The fitted model is
-      pushed forward into a habitat-accounting simulation: expected occupied-habitat equivalent
-      for Brown Creeper is projected across the managed landbase under alternative
-      understory-protection implementation scenarios, propagating full posterior uncertainty
-      rather than plugging in point estimates. This turns an occupancy model into a number a
-      forest manager can plan against.</p>
+    <p style="margin-top:1.1rem"><strong>From sites to the landscape.</strong> I then used the
+      posterior estimates to project occupied-habitat equivalent for Brown Creeper across the
+      managed landbase under alternative understory-protection scenarios. The projections carry
+      the model uncertainty into the comparison instead of relying on point estimates.</p>
 
     <div class="figrow">
       <figure style="max-width:460px">
@@ -332,34 +330,32 @@ target += log_sum_exp(log_forward[1], log_forward[2]);</code></pre>
 
   <!-- 2. SEM -->
   <article class="card">
-    <h3>Structural equation models for mediated effects <span class="badge">Published 2026</span></h3>
+    <h3>How does stub retention affect open-canopy songbirds? <span class="badge">Published 2026</span></h3>
     <p class="venue">Lebeuf-Taylor, Dhami &amp; Bayne — <em>Forest Ecology and Management</em></p>
 
-    <p><strong>The problem.</strong> Stub retention could affect birds directly (structure they
-      use) or indirectly (by changing the vegetation that regrows). A regression of activity on
-      treatment cannot tell these apart, and conflating them gives the wrong management advice.</p>
+    <p><strong>The question.</strong> Stub retention could affect birds directly, by providing
+      structure they use, or indirectly, by changing the vegetation that regrows. A single
+      regression cannot separate those pathways, but they lead to different management
+      interpretations.</p>
 
-    <p><strong>The model.</strong> Piecewise structural equation models decomposing the total
-      effect of stubbing into a direct path and vegetation-mediated paths, fitted for four
-      open-canopy species: Lincoln's Sparrow, Dark-eyed Junco, Alder Flycatcher, and
-      Clay-colored Sparrow. Upstream of the SEM sits a full measurement pipeline — HawkEars
-      deep-learning detection, ROC-AUC threshold selection at 90% recall, RMS-amplitude
-      extraction, and amplitude-based distance truncation — so the response variable is a
-      vocal-activity rate measured over a known and constant area.</p>
+    <p><strong>What we did.</strong> We used piecewise structural equation models to separate
+      direct and vegetation-mediated effects for Lincoln's Sparrow, Dark-eyed Junco, Alder
+      Flycatcher, and Clay-colored Sparrow. I processed the recordings with HawkEars, selected
+      species-specific thresholds at 90% recall, and used RMS amplitude to limit detections to a
+      consistent survey area before fitting the models.</p>
 
     <div class="figrow">
       <figure>
         <img src="images/web/stb-sem-paths.jpg" alt="Fitted structural equation model paths for four songbird species">
-        <figcaption>Fitted path structures per species. Stubbing (orange) reaches vocal activity
-          (green) both directly and through vegetation mediators (purple) — shrub cover, grass&ndash;forb
-          cover, leaf litter, coarse woody debris — with day of year as a nuisance path (grey).
-          The mediator set that survives differs by species.</figcaption>
+        <figcaption>Fitted paths for each species. Stubbing (orange) affects vocal activity
+          (green) directly and through vegetation mediators (purple). The supported pathways
+          differ among species.</figcaption>
       </figure>
     </div>
 
-    <p><strong>The finding.</strong> Benefits of stub retention for open-canopy songbirds were
-      limited over the short term, and what effect existed ran largely through vegetation
-      rather than the stubs themselves.</p>
+    <p><strong>What we found.</strong> Stub retention had limited short-term benefits for
+      open-canopy songbirds. Most of the supported effects acted through vegetation rather than
+      through the stubs themselves.</p>
 
     <div class="meta">
       <a href="https://doi.org/10.1016/j.foreco.2026.124022">Paper</a>
@@ -371,33 +367,28 @@ target += log_sum_exp(log_forward[1], log_forward[2]);</code></pre>
 
   <!-- 3. multi-scale -->
   <article class="card">
-    <h3>Finding the scale of effect — and the domains between them <span class="badge">Published 2026</span></h3>
+    <h3>At what spatial scale does landscape configuration matter? <span class="badge">Published 2026</span></h3>
     <p class="venue">Lebeuf-Taylor, Martínez Lanfranco &amp; Bayne — <em>Landscape Ecology</em></p>
 
-    <p><strong>The problem.</strong> "Scale of effect" analyses normally fix the response extent
-      and search over landscape extents. But if the radius at which you measure richness is
-      itself arbitrary, the answer you get is an artefact of that choice. The honest version of
-      the question is two-dimensional.</p>
+    <p><strong>The question.</strong> Scale-of-effect analyses usually choose one radius for
+      measuring bird richness and then search for the best landscape extent. I wanted to know how
+      the answer changes when both extents vary.</p>
 
-    <p><strong>The model.</strong> Negative-binomial GLMMs fitted across the full grid of 13
-      response extents (50–350 m, using sound-level truncation to set the sampled radius) &times;
-      232 landscape extents (50–500 m in 2 m steps) &times; 5 configuration metrics — roughly
-      15,000 model fits, with additive, interactive, and polynomial fixed-effect structures
-      compared by likelihood-ratio test at each cell.</p>
+    <p><strong>What I did.</strong> I fitted negative-binomial GLMMs across 13 response extents
+      (50–350 m), 232 landscape extents (50–500 m in 2 m steps), and five configuration metrics:
+      about 15,000 models in all. At each combination, I compared additive, interactive, and
+      polynomial fixed-effect structures.</p>
 
-    <p>The optimal landscape extents are then modelled as a smooth function of response extent
-      using a hierarchical GAM with a factor-smooth basis per metric. Domain boundaries are
-      identified where the first derivative of that smooth departs from zero, with confidence
-      intervals obtained by simulating from the posterior of the fitted GAM rather than relying
-      on asymptotics.</p>
+    <p>I then modelled the optimal landscape extent as a smooth function of response extent using
+      a hierarchical GAM. I identified domain boundaries where the first derivative departed from
+      zero, with confidence intervals simulated from the fitted model.</p>
 
     <div class="figrow">
       <figure style="max-width:620px">
         <img src="images/web/scale-effect-surfaces.jpg" alt="Effect-size response surfaces across landscape and response extent for five configuration metrics">
-        <figcaption>The full two-dimensional problem: effect size across every combination of
-          landscape extent and response extent, for each configuration metric. Dotted ridgelines
-          trace the scale of effect. Collapsing either axis to a single value — the conventional
-          approach — reads one slice of these surfaces and calls it the answer.</figcaption>
+        <figcaption>Effect size across every combination of landscape and response extent for each
+          configuration metric. Dotted ridgelines trace the scale of effect; a conventional
+          analysis considers only one slice of each surface.</figcaption>
       </figure>
     </div>
 
@@ -439,48 +430,34 @@ newdat$first_deriv_upper  <- apply(first_derivative, 1, quantile, 0.975)
 
   <!-- 4. ML — song score -->
   <article class="card">
-    <h3>Predicting bird counts from classifier score distributions <span class="badge">In prep</span></h3>
+    <h3>Can classifier scores predict bird counts? <span class="badge">In prep</span></h3>
     <p class="venue">Lebeuf-Taylor, Knight &amp; Bayne — targeting <em>Methods in Ecology and Evolution</em></p>
 
-    <p><strong>The problem.</strong> Acoustic classifiers like HawkEars and BirdNET turn raw audio
-      into scored detections cheaply, but converting those scores into <em>count</em> responses
-      still requires a human to validate them. Published guidance asks for 15–50% of detections
-      validated for vocal activity rate, or several hundred validated detections per species.
-      Validation effort scales with data volume, so count-based analyses stay small while the
-      archives keep growing. That is the bottleneck.</p>
+    <p><strong>The question.</strong> Acoustic classifiers can process large audio archives, but
+      turning their detections into counts still takes substantial manual validation. I am testing
+      whether the full distribution of classifier scores can predict expert-counted vocalisations
+      directly.</p>
 
-    <p><strong>The idea.</strong> A confidence threshold throws away almost everything the
-      classifier computed. Instead, treat the <em>entire score distribution</em> for a recording
-      as the predictor set and learn the mapping to expert-annotated truth directly — never
-      validating individual detections at all. Predictors are organised in blocks: score summaries
-      (max, median, variance, CV), score-bin counts describing the shape of the distribution,
-      amplitude-weighted scores that separate loud from quiet high-confidence hits, ecoacoustic
-      indices and equipment identity, and the timing and spacing of detection windows.</p>
+    <p><strong>What I am doing.</strong> I am using 5,016 one-minute Ovenbird recordings, each
+      annotated by an expert. The predictors describe the score distribution, amplitude-weighted
+      scores, ecoacoustic conditions, recorder identity, and the timing of detections. Because 78%
+      of recordings contain no Ovenbird, I compared a Poisson boosted regression tree with
+      hurdle-BRT and hurdle-BART models that treat occurrence and positive counts separately.
+      Cross-validation holds out whole sites.</p>
 
-    <p><strong>The models.</strong> 5,016 one-minute Ovenbird recordings, each exhaustively
-      annotated — every vocalisation tagged and every individual singer tracked. 78% contain no
-      Ovenbird and the positive counts are right-skewed, so the zero boundary is modelled
-      separately from the counts: a single-stage Poisson BRT as an operational benchmark, a
-      two-stage <strong>hurdle-BRT</strong> (classification BRT for zero/non-zero, regression BRT
-      for counts conditional on non-zero), and a <strong>hurdle-BART</strong> carrying full
-      prediction uncertainty. Grouped outer cross-validation holds out whole sites, so minutes
-      from the same recording can never straddle the train/test split.</p>
+    <p><strong>Results so far.</strong> The hurdle-BRT predicted held-out vocal activity at
+      r = 0.89, with 93% zero/non-zero accuracy and RMSE 1.1. The hurdle-BART performed similarly
+      but revealed systematic underprediction at high counts, helping identify recordings where
+      human review remains useful. Once trained, these models can be applied to new recordings
+      without validating every classifier detection.</p>
 
-    <p><strong>The results.</strong> The selected hurdle-BRT predicted held-out vocal activity at
-      r = 0.89, with 93% zero/non-zero classification accuracy and RMSE 1.1; the positive-count
-      correlation was 0.77 (0.76 for the hurdle-BART). The two models agree on accuracy — but the
-      BART's posterior flags systematic underprediction at high counts, which is exactly the point:
-      it identifies the recordings where the automated prediction should not be trusted, so human
-      effort can be spent only there.</p>
-
-    <p><strong>A deliberate constraint.</strong> Latitude, longitude, date, and time of day are
-      excluded from the primary predictor set even though they improve within-dataset fit. Including
-      them lets the model learn the calibration population's ecology rather than the general
-      classifier-to-truth relationship — which would defeat the purpose, since the whole point is to
-      apply the trained model to new repositories from different years, regions, and designs.</p>
+    <p>To improve transferability, I excluded location, date, and time of day from the main
+      predictor set. They improve fit within this dataset, but could make the model learn the
+      ecology of the calibration data rather than a relationship that transfers to other years,
+      regions, and study designs.</p>
 
     <div class="meta">
-      <span>R · gbm · dbarts</span>
+      <span>R · gbm · pymc-bart</span>
       <span>HawkEars v2.0</span>
       <span>5,016 annotated recordings</span>
       <span>Manuscript in preparation</span>
@@ -492,15 +469,13 @@ newdat$first_deriv_upper  <- apply(first_derivative, 1, quantile, 0.975)
     <h3>Making acoustic surveys comparable across forest conditions <span class="badge">Published 2025</span></h3>
     <p class="venue">Lebeuf-Taylor, Knight &amp; Bayne — <em>Ornithological Applications</em> 127(1)</p>
 
-    <p><strong>The problem.</strong> A microphone in an open harvested stand hears much further
-      than one under closed canopy. Unlimited-radius acoustic counts therefore sample different
-      areas at different sites, and comparing them confounds the treatment effect with the
-      sampled area — the exact confound present in most retention studies.</p>
+    <p><strong>The question.</strong> A microphone in an open harvested stand hears farther than
+      one under closed canopy. If we use unlimited-radius counts, we sample different areas at
+      different sites and mix the treatment effect with the effect of survey area.</p>
 
-    <p><strong>The method.</strong> Model how song amplitude attenuates with distance as a
-      function of forest structure and song frequency, invert that relationship to estimate the
-      distance of each detection from its measured amplitude, then truncate to a fixed radius
-      held constant across all sites.</p>
+    <p><strong>What I did.</strong> I modelled how song amplitude declines with distance as a
+      function of forest structure and song frequency. I then used the fitted relationship to
+      estimate the distance of each detection and limit all surveys to the same radius.</p>
 
     <div class="figrow">
       <figure>
@@ -513,9 +488,9 @@ newdat$first_deriv_upper  <- apply(first_derivative, 1, quantile, 0.975)
       </figure>
     </div>
 
-    <p><strong>Why it matters.</strong> The analytical choice changed the conclusion. Under
-      unlimited-distance surveys, retained trees appeared to have a negligible effect on bird
-      abundance; after truncation, the importance of retention for forest birds was clear.</p>
+    <p><strong>What we found.</strong> The analytical choice changed the conclusion. Retained
+      trees appeared to have little effect on bird abundance before truncation; after truncation,
+      the positive response of forest birds was clear.</p>
 
     <div class="figrow">
       <figure>
@@ -541,8 +516,8 @@ newdat$first_deriv_upper  <- apply(first_derivative, 1, quantile, 0.975)
 <!-- ===================== SOFTWARE ===================== -->
 <section id="software"><div class="wrap">
   <h2>Software &amp; tools</h2>
-  <p class="section-lead">Packages, interfaces, and utilities I have written to make the analyses
-    above reproducible — and reusable by other people.</p>
+  <p class="section-lead">I build small tools when a repeated analysis is slow, awkward, or easy
+    to get wrong. These are the ones I have made reusable.</p>
 
   <!-- ============================================================
        HIDDEN: Geofetch / SyncroSim JS API.
@@ -563,48 +538,45 @@ newdat$first_deriv_upper  <- apply(first_derivative, 1, quantile, 0.975)
   <div class="tools">
     <div class="tool">
       <h3>limited-amplitude</h3>
-      <p>Python package applying amplitude-based distance truncation to acoustic bird detections.
-        Maps species to calibrated reference species, estimates detection distance from RMS dBFS
-        while accounting for recorder model and canopy openness, and returns zero-filled
-        occurrence or count matrices ready for modelling.</p>
+      <p>Python package for applying amplitude-based distance truncation to acoustic bird
+        detections. It accounts for recorder model and canopy openness, then returns occurrence or
+        count matrices ready for modelling.</p>
       <a href="https://github.com/IsabelleLebTay/Limited-amplitude">Repository →</a>
     </div>
 
     <div class="tool">
       <h3>HawkEars validation interface</h3>
-      <p>Interactive Jupyter tools for validating deep-learning acoustic detections: stratified
-        sampling across confidence bins, dual-channel spectrograms with adjustable dynamic range,
-        audio playback, keyboard-driven labelling, auto-save with session resumption, and
-        per-species precision summaries. Includes a bounding-box drawing tool for extracting
-        time&ndash;frequency coordinates.</p>
+      <p>Interactive Jupyter interface for validating acoustic detections. It combines stratified
+        sampling, spectrograms, audio playback, keyboard-driven labels, auto-save, and per-species
+        precision summaries. A drawing tool extracts time&ndash;frequency coordinates.</p>
       <a href="https://github.com/IsabelleLebTay/HawkEars-validation-interface">Repository →</a>
     </div>
 
     <div class="tool">
       <h3>wac2wav</h3>
-      <p>A more usable command-line converter for Wildlife Acoustics' proprietary WAC format,
-        written in C. Makes audio from older recorder generations accessible to modern pipelines.</p>
+      <p>A command-line converter for Wildlife Acoustics' proprietary WAC format, written in C. I
+        made it to bring audio from older recorders into current workflows.</p>
       <a href="https://github.com/IsabelleLebTay/wac2wav">Repository →</a>
     </div>
 
     <div class="tool">
       <h3>Habitat Representativeness Index</h3>
-      <p>Gini-index based measure of how representative a set of monitoring sites is of the
-        habitat available across a landscape, with a reproducible Quarto workflow.</p>
+      <p>A Gini-based index I developed to measure how well monitoring sites represent the habitat
+        available across a landscape, with a reproducible Quarto workflow.</p>
       <a href="https://github.com/IsabelleLebTay/Habitat-Representativeness-Index">Repository →</a>
     </div>
 
     <div class="tool">
       <h3>Epicollect5 batch downloader</h3>
-      <p>Script wrapping the Epicollect5 API to batch-download field photographs, replacing a
-        manual one-at-a-time workflow across a field season.</p>
+      <p>A short script that uses the Epicollect5 API to download a field season's photographs in
+        batches instead of one at a time.</p>
       <a href="1.%20Scripts/python/Epicollect_media_request.py">Script →</a>
     </div>
 
     <div class="tool">
       <h3>pysyncrosim (fork)</h3>
-      <p>Fork of the Python interface to SyncroSim, extended while developing spatial modelling
-        workflows with ApexRMS.</p>
+      <p>My fork of the Python interface to SyncroSim, extended while I was developing spatial
+        modelling workflows with ApexRMS.</p>
       <a href="https://github.com/IsabelleLebTay/pysyncrosim2fork">Repository →</a>
     </div>
   </div>
@@ -660,9 +632,8 @@ newdat$first_deriv_upper  <- apply(first_derivative, 1, quantile, 0.975)
 <!-- ===================== DATA & CODE ===================== -->
 <section id="data"><div class="wrap">
   <h2>Data &amp; code availability</h2>
-  <p class="section-lead">I write analyses to be rerun by someone else. Each project ships
-    numbered scripts in execution order, a README documenting every file and variable, and an
-    archived dataset with a DOI.</p>
+  <p class="section-lead">Reproducibility matters to me. I organise scripts in run order,
+    document the files and variables, and archive the data whenever possible.</p>
   <div class="tablescroll"><table>
     <thead><tr><th>Project</th><th>Code</th><th>Archived data</th></tr></thead>
     <tbody>
