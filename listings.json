@@ -1,0 +1,19 @@
+[
+  {
+    "listing": "/research.html",
+    "items": [
+      "/projects/understory-protection/index.html",
+      "/projects/harvest-edges/index.html",
+      "/projects/scale-domains/index.html",
+      "/projects/stub-retention/index.html",
+      "/projects/sound-truncation/index.html",
+      "/projects/classifier-counts/index.html"
+    ]
+  },
+  {
+    "listing": "/doing-science.html",
+    "items": [
+      "/posts/statistics-sandbox/index.html"
+    ]
+  }
+]

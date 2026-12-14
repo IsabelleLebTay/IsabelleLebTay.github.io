@@ -1,13 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Quantitative ecologist studying how bird populations respond to changing boreal forests.">
+
 <title>Isabelle Lebeuf-Taylor — Quantitative Ecologist</title>
-<meta name="description" content="Quantitative ecologist studying bird populations in changing boreal forests using Bayesian models, multi-scale analysis, and acoustic monitoring.">
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./images/web/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
 <meta name="google-site-verification" content="J8PBFAuuEGXHtHOZcjn39yRGHsP-osmbdOO7Sde6R1M">
-<link rel="canonical" href="https://isabellelebtay.github.io/">
-<link rel="icon" href="images/frog.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -21,7 +77,7 @@
     "url": "https://isabellelebtay.github.io/",
     "image": "https://isabellelebtay.github.io/images/web/headshot.jpg",
     "jobTitle": "Quantitative Ecologist",
-    "description": "Quantitative ecologist studying bird populations in changing boreal forests using Bayesian models, multi-scale analysis, and acoustic monitoring.",
+    "description": "Quantitative ecologist studying how bird populations respond to changing boreal forests.",
     "affiliation": {
       "@type": "Organization",
       "name": "University of Alberta",
@@ -35,688 +91,562 @@
   }
 }
 </script>
-<style>
-:root{
-  --bg:#fdfdfc; --surface:#ffffff; --text:#191b18; --muted:#5c625b;
-  --accent:#2f6b4f; --accent-soft:#eaf2ed; --border:#e4e5e0;
-  --code-bg:#f6f7f4; --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#131512; --surface:#191c18; --text:#e9eae6; --muted:#9ba199;
-    --accent:#83c4a0; --accent-soft:#1d2a23; --border:#2a2e28; --code-bg:#11140f;
-  }
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
-  font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:920px;margin:0 auto;padding:0 22px}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-h1,h2,h3{line-height:1.25;letter-spacing:-0.01em}
-h2{font-size:1.45rem;margin:0 0 .2rem}
-h3{font-size:1.08rem;margin:0 0 .35rem}
-code{font-family:var(--mono);font-size:.87em}
 
-/* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-nav .wrap{display:flex;gap:1.3rem;overflow-x:auto;padding-top:.7rem;padding-bottom:.7rem;
-  font-size:.86rem;scrollbar-width:none}
-nav .wrap::-webkit-scrollbar{display:none}
-nav a{color:var(--muted);white-space:nowrap}
-nav a:hover{color:var(--accent);text-decoration:none}
 
-/* ---------- hero ---------- */
-header{padding:3.2rem 0 2.4rem;border-bottom:1px solid var(--border)}
-.hero{display:flex;gap:1.6rem;align-items:flex-start;flex-wrap:wrap}
-.hero img{width:96px;height:auto;border-radius:10px;flex:none}
-.hero-body{flex:1;min-width:260px}
-h1{font-size:2.05rem;margin:0 0 .3rem}
-.tagline{font-size:1.05rem;color:var(--muted);margin:0 0 1rem;max-width:52ch}
-.links{display:flex;flex-wrap:wrap;gap:.45rem}
-.links a{display:inline-block;padding:.3rem .7rem;border:1px solid var(--border);
-  border-radius:999px;font-size:.84rem;background:var(--surface)}
-.links a:hover{border-color:var(--accent);background:var(--accent-soft);text-decoration:none}
-
-section{padding:2.9rem 0;border-bottom:1px solid var(--border)}
-.section-lead{color:var(--muted);margin:.1rem 0 1.5rem;max-width:66ch}
-
-/* ---------- methods table ---------- */
-.tablescroll{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:660px}
-th,td{text-align:left;padding:.62rem .85rem;border-bottom:1px solid var(--border);vertical-align:top}
-th{font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;
-  color:var(--muted);background:var(--accent-soft)}
-tbody tr:last-child td{border-bottom:none}
-td:first-child{font-weight:550}
-.stack{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
-
-/* ---------- project cards ---------- */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;
-  padding:1.5rem 1.6rem;margin-bottom:1.3rem}
-.card > h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem}
-.badge{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;
-  padding:.16rem .5rem;border-radius:5px;background:var(--accent-soft);color:var(--accent);
-  border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
-.venue{font-size:.85rem;color:var(--muted);margin:0 0 .9rem;font-style:italic}
-.card p{margin:.6rem 0}
-.meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
-.meta span,.meta a{font-size:.78rem;padding:.22rem .55rem;border-radius:6px;
-  border:1px solid var(--border);color:var(--muted);background:var(--bg)}
-.meta a{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,transparent)}
-.figrow{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0 .3rem}
-.figrow figure{flex:1 1 240px;margin:0}
-.figrow img{width:100%;height:auto;border-radius:8px;border:1px solid var(--border);display:block}
-figcaption{font-size:.78rem;color:var(--muted);margin-top:.35rem}
-
-/* ---------- code ---------- */
-details.code{margin-top:1.05rem;border:1px solid var(--border);border-radius:9px;
-  background:var(--code-bg);overflow:hidden}
-details.code summary{cursor:pointer;padding:.55rem .85rem;font-size:.83rem;color:var(--muted);
-  font-family:var(--mono);list-style:none;user-select:none}
-details.code summary::-webkit-details-marker{display:none}
-details.code summary::before{content:"▸ ";color:var(--accent)}
-details.code[open] summary::before{content:"▾ "}
-details.code summary:hover{color:var(--accent)}
-pre{margin:0;padding:.4rem .95rem 1rem;overflow-x:auto;font-family:var(--mono);
-  font-size:.79rem;line-height:1.55}
-.tok-com{color:var(--muted);font-style:italic}
-.tok-str{color:#b06a3b}
-.tok-num{color:#7a5cc0}
-.tok-kw{color:var(--accent);font-weight:600}
-@media (prefers-color-scheme:dark){.tok-str{color:#dba36c}.tok-num{color:#b39ae8}}
-
-/* ---------- draft placeholder ---------- */
-.draft{border:2px dashed color-mix(in srgb,var(--accent) 45%,transparent);
-  background:repeating-linear-gradient(45deg,transparent,transparent 9px,
-    color-mix(in srgb,var(--accent) 6%,transparent) 9px,
-    color-mix(in srgb,var(--accent) 6%,transparent) 18px)}
-.draft .badge{background:#fde9c8;color:#8a5a12;border-color:#e0b878}
-@media (prefers-color-scheme:dark){.draft .badge{background:#3a2c14;color:#e8b969;border-color:#6b5424}}
-.draft-note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--accent);
-  padding:.4rem 0 .4rem .8rem;margin:.9rem 0 0}
-
-/* ---------- software list ---------- */
-.tools{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
-.tool{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.05rem 1.15rem}
-.tool h3{font-size:.98rem;margin-bottom:.25rem}
-.tool p{margin:.3rem 0 .55rem;font-size:.89rem;color:var(--muted)}
-
-/* ---------- publications ---------- */
-ol.pubs{list-style:none;counter-reset:p;padding:0;margin:0}
-ol.pubs li{counter-increment:p;position:relative;padding:0 0 1.05rem 2.1rem;
-  margin-bottom:1.05rem;border-bottom:1px solid var(--border);font-size:.94rem}
-ol.pubs li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
-ol.pubs li::before{content:counter(p);position:absolute;left:0;top:.1rem;width:1.45rem;
-  height:1.45rem;border-radius:50%;background:var(--accent-soft);color:var(--accent);
-  font-size:.75rem;font-weight:700;display:grid;place-items:center}
-ol.pubs .authors{color:var(--muted)}
-ol.pubs strong{font-weight:600}
-.self{border-bottom:1.5px solid var(--accent)}
-
-footer{padding:2.6rem 0 3.4rem;font-size:.9rem;color:var(--muted)}
-footer a{font-weight:500}
-@media(max-width:560px){
-  body{font-size:16px} h1{font-size:1.7rem} .card{padding:1.2rem 1.1rem}
-}
-</style>
+<meta property="og:title" content="Isabelle Lebeuf-Taylor — Quantitative Ecologist">
+<meta property="og:description" content="">
+<meta property="og:image" content="https://isabellelebtay.github.io/images/web/headshot.jpg">
+<meta property="og:site-name" content="Isabelle Lebeuf-Taylor">
 </head>
-<body>
 
-<nav><div class="wrap">
-  <a href="#methods">Methods</a>
-  <a href="#work">Selected work</a>
-  <a href="#software">Software</a>
-  <a href="#publications">Publications</a>
-  <a href="#data">Data &amp; code</a>
-  <a href="#contact">Contact</a>
-</div></nav>
+<body class="nav-fixed fullcontent">
 
-<header><div class="wrap">
-  <div class="hero">
-    <img src="images/web/headshot.jpg" alt="Isabelle Lebeuf-Taylor">
-    <div class="hero-body">
-      <h1>Isabelle Lebeuf-Taylor</h1>
-      <p class="tagline">I am a quantitative ecologist studying how bird populations respond
-        to changing boreal forests. I build hierarchical Bayesian and multi-scale models, and I
-        develop acoustic methods that make bird surveys more comparable across habitats. I like
-        birds, stats, and coding.</p>
-      <div class="links">
-        <a href="mailto:lebeufta@ualberta.ca">lebeufta@ualberta.ca</a>
-        <a href="https://orcid.org/0000-0001-6809-7249">ORCID</a>
-        <a href="https://github.com/IsabelleLebTay">GitHub</a>
-        <a href="https://scholar.google.ca/citations?hl=en&amp;user=cqlPex8AAAAJ">Google Scholar</a>
-        <a href="ILT_Compact_professional_cv.pdf">CV (PDF)</a>
-      </div>
-    </div>
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Isabelle Lebeuf-Taylor</span>
+    </a>
   </div>
-</div></header>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" rel="" target="" aria-current="page">
+ <span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./research.html" rel="" target="">
+ <span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./doing-science.html" rel="" target="">
+ <span class="menu-text">On doing science</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./software.html" rel="" target="">
+ <span class="menu-text">Software</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./publications.html" rel="" target="">
+ <span class="menu-text">Publications</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/IsabelleLebTay" rel="" target=""><i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./ILT_Compact_professional_cv.pdf" rel="" target="">
+ <span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
 
-<!-- ===================== METHODS ===================== -->
-<section id="methods"><div class="wrap">
-  <h2>Methods at a glance</h2>
-  <p class="section-lead">These are the methods I use most often. The code is public, and most
-    projects also have an archived dataset.</p>
 
-  <div class="tablescroll"><table>
-    <thead><tr><th>Method</th><th>Applied to</th><th>Stack</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Bayesian multi-species dynamic occupancy, marginalised over latent state</td>
-        <td>6 species &times; 162 sites &times; 11 years of understory-protection monitoring</td>
-        <td class="stack">Stan, cmdstanr</td>
-      </tr>
-      <tr>
-        <td>Posterior projection of landscape habitat supply</td>
-        <td>Brown Creeper occupied-habitat equivalent under alternative harvest scenarios</td>
-        <td class="stack">R, posterior</td>
-      </tr>
-      <tr>
-        <td>Piecewise structural equation models</td>
-        <td>Direct vs. vegetation-mediated effects of stub retention on 4 species</td>
-        <td class="stack">R, piecewiseSEM</td>
-      </tr>
-      <tr>
-        <td>Negative-binomial GLMMs across a full scale grid (&asymp;15,000 fits)</td>
-        <td>Scale of effect for 5 landscape configuration metrics</td>
-        <td class="stack">R, glmmTMB</td>
-      </tr>
-      <tr>
-        <td>Hierarchical GAMs with simulation-based derivative confidence intervals</td>
-        <td>Detecting domains of scale from first-derivative transitions</td>
-        <td class="stack">R, mgcv, marginaleffects</td>
-      </tr>
-      <tr>
-        <td>Two-stage hurdle boosted regression trees and hurdle-BART</td>
-        <td>Predicting expert-annotated bird counts from classifier score distributions <em>(in prep)</em></td>
-        <td class="stack">R, gbm, python, pymc-bart</td>
-      </tr>
-      <tr>
-        <td>Sound attenuation modelling &amp; amplitude-based distance truncation</td>
-        <td>Standardising the sampled area of acoustic surveys across forest conditions</td>
-        <td class="stack">R, Python</td>
-      </tr>
-      <tr>
-        <td>ROC-AUC and precision&ndash;recall threshold selection</td>
-        <td>Species-specific confidence cutoffs for a deep-learning acoustic classifier</td>
-        <td class="stack">R, pROC</td>
-      </tr>
-      <tr>
-        <td>Convergence and predictive diagnostics (R&#770;, ESS, LOO-PSIS, posterior checks)</td>
-        <td>All Bayesian models</td>
-        <td class="stack">posterior, loo</td>
-      </tr>
-      <tr>
-        <td>Landscape metrics computed at 232 nested extents per site</td>
-        <td>Edge density, PAFRAC, core-area CV, contagion, Shannon diversity</td>
-        <td class="stack">R, landscapemetrics, terra</td>
-      </tr>
-      <tr>
-        <td>Geospatial analysis and site screening</td>
-        <td>20,000+ monitoring sites filtered for interior-forest conditions</td>
-        <td class="stack">Python, geopandas</td>
-      </tr>
-      <tr>
-        <td>Package, tooling, and interface development</td>
-        <td>Reusable software for acoustic and geospatial workflows</td>
-        <td class="stack">Python, R, C</td>
-      </tr>
-    </tbody>
-  </table></div>
-</div></section>
 
-<!-- ===================== SELECTED WORK ===================== -->
-<section id="work"><div class="wrap">
-  <h2>Selected work</h2>
-  <p class="section-lead">A few questions I have been working on.</p>
+<div class="hero">
+<p><img src="images/web/headshot.jpg" class="img-fluid" alt="Isabelle Lebeuf-Taylor"></p>
+<section id="isabelle-lebeuf-taylor" class="level1 title hero-body">
+<h1 class="title">Isabelle Lebeuf-Taylor</h1>
+<div class="lead-in">
+<p>I am an observer of nature, an awed witness to its magic and wonder. I see, hear, and measure how living things use the finite space of our planet in infinitely complex ways. I let my curiosity wander and follow their path, peeking into their private lives with a carefully open mind, so they may tell me what guides them. Thus, I am an ecologist.</p>
+</div>
+<div class="pills">
+<ul>
+<li><a href="mailto:lebeufta@ualberta.ca">lebeufta@ualberta.ca</a></li>
+<li><a href="https://orcid.org/0000-0001-6809-7249">ORCID</a></li>
+<li><a href="https://github.com/IsabelleLebTay">GitHub</a></li>
+<li><a href="https://scholar.google.ca/citations?hl=en&amp;user=cqlPex8AAAAJ">Google Scholar</a></li>
+<li><a href="ILT_Compact_professional_cv.pdf">CV (PDF)</a></li>
+</ul>
+</div>
+</section>
+</div>
+<div class="photos">
+<figure class="figure">
+<img src="images/web/wonder-slime-mould.webp" alt="Pink slime mould fruiting bodies covering a mossy fallen log" class="figure-img">
+<figcaption class="figure-caption">
+Wolf’s milk on a fallen log. Most of what is going on in a forest is happening at a scale we walk straight past.
+</figcaption>
+</figure>
+<figure class="figure">
+<img src="images/web/canopy-up.webp" alt="Looking straight up at spruce and aspen crowns against a cloud-streaked sky" class="figure-img">
+<figcaption class="figure-caption">
+Looking up. Birds partition this space in ways that took decades of patient observation to describe.
+</figcaption>
+</figure>
+<figure class="figure">
+<img src="images/web/burn-regrowth.webp" alt="Burned boreal forest with blackened trunks and green regrowth below" class="figure-img">
+<figcaption class="figure-caption">
+And the boreal rearranges itself constantly — by fire, by insects, and increasingly by us.
+</figcaption>
+</figure>
+</div>
+<section id="listening-to-the-boreal" class="level2">
+<h2 class="anchored" data-anchor-id="listening-to-the-boreal">Listening to the boreal</h2>
+<p>I have listened to birds in the boreal forest, this vast biome in which <em>Homo sapiens</em> still have limited influence. They are the subject of my PhD: how do bird populations change their use of space when the resources dramatically change, like when we log?</p>
+<div class="photos">
+<figure class="figure">
+<img src="images/web/field-aru-selfie.webp" alt="Isabelle Lebeuf-Taylor beside an autonomous recording unit strapped to a tree" loading="lazy" class="figure-img">
+<figcaption class="figure-caption">
+Deploying an autonomous recording unit. It will listen for a season without me.
+</figcaption>
+</figure>
+<figure class="figure">
+<img src="images/web/aru-foothills.webp" alt="A recorder strapped to an aspen above a harvested foothills valley" loading="lazy" class="figure-img">
+<figcaption class="figure-caption">
+Using ARUs, we can survey at ever greater spatial and temporal scales, and tease new insights from recording data.
+</figcaption>
+</figure>
+<figure class="figure">
+<img src="images/web/about-field.webp" alt="Isabelle Lebeuf-Taylor standing beside a feller-buncher on a cutblock" loading="lazy" class="figure-img">
+</figure>
+</div>
+<p>Us humans have a fruitful obsession with these critters, and have amassed enormous knowledge about their preferences, where they live, how they breed, what types of vegetation matter to them, and how far they will go to find these wildlands.</p>
+<p>So, I can ask: are species responding in unexpected ways? For example, we know some species need many decades before they return to a cut forest. What will make them come sooner? <a href="projects/sound-truncation/">Trees left standing in the cut, it turns out</a> — though you only see it once you correct for how far a microphone hears.</p>
+<div class="photos">
+<figure class="figure">
+<img src="images/web/about-mosaic.webp" alt="Satellite view of a harvested boreal forest mosaic in northern Alberta" loading="lazy" class="figure-img">
+<figcaption class="figure-caption">
+The working boreal from above: cutblocks, retention patches, seismic lines and remnant forest, all within a few kilometres.
+</figcaption>
+</figure>
+<figure class="figure">
+<img src="images/web/concept-edges.webp" alt="Satellite image annotated with questions about how far forest birds avoid harvest edges" loading="lazy" class="figure-img">
+<figcaption class="figure-caption">
+And the kind of question I end up drawing on top of it: how far from a cut edge does a sensitive bird settle, and does it matter how sharp that edge is?
+</figcaption>
+</figure>
+</div>
+<p><a href="./research.html">Read the research →</a></p>
+</section>
+<section id="a-fondness-for-the-instruments" class="level2">
+<h2 class="anchored" data-anchor-id="a-fondness-for-the-instruments">A fondness for the instruments</h2>
+<p>I have a particular affinity for the methods with which we attempt to capture reality and dynamic processes. I love the elegance and flexibility of statistics. Stats, or more boringly ‘data analysis’, is a cognitive plane on which to play around with ideas in abstract ways. It lets our minds interact with the world, beyond our five senses. It is one of the greatest inventions of humanity.</p>
+<figure class="fig figure" style="max-width:420px">
+<img src="images/web/field-laptop.webp" alt="Isabelle Lebeuf-Taylor working on a laptop at a picnic table with mountains behind" loading="lazy" class="figure-img">
+<figcaption class="figure-caption">
+The two halves of the job.
+</figcaption>
+</figure>
+<p><a href="posts/statistics-sandbox/">Statistics is a sandbox →</a> — what I think statistics actually is, at more length than belongs on a front page.</p>
+<p>Or go straight to the work: <a href="./software.html">software I build</a> · <a href="./publications.html">publications</a>.</p>
+</section>
+<section id="sensing" class="level2">
+<h2 class="anchored" data-anchor-id="sensing">Can we measure in numbers and distributions what we can see, hear, sense, and feel in these places?</h2>
+<div class="photos">
+<figure class="figure">
+<img src="images/web/winter-cabin.webp" alt="Snow-covered mountain basin with a small cabin among spruce" loading="lazy" class="figure-img">
+</figure>
+<figure class="figure">
+<img src="images/web/winter-creek.webp" alt="A creek running through deep snow below a mountain peak" loading="lazy" class="figure-img">
+</figure>
+<figure class="figure">
+<img src="images/web/river-valley.webp" alt="A braided river valley in spring with snow-capped mountains behind" loading="lazy" class="figure-img">
+</figure>
+<figure class="figure">
+<img src="images/web/summit-view.webp" alt="View from a summit across forested ridges to a distant snowy range" loading="lazy" class="figure-img">
+</figure>
+</div>
 
-  <!-- 1. dynamic occupancy -->
-  <article class="card">
-    <h3>Do understory-protection harvests support forest songbirds? <span class="badge">Under review</span></h3>
-    <p class="venue">Lebeuf-Taylor, Hart, Habib &amp; Bayne — <em>Ecological Applications</em></p>
 
-    <p><strong>The question.</strong> We have eleven years of autonomous recordings from 162 sites
-      across 54 harvest blocks, but not every site was visited every year and detectability varies
-      among species. We wanted to know whether understory-protection harvest maintains old-forest
-      songbirds over time. That meant separating changes in occupancy from missed detections for
-      six species while accounting for irregular survey intervals.</p>
+</section>
 
-    <p><strong>What I did.</strong> I built a Bayesian multi-species dynamic occupancy model in
-      Stan. It estimates initial occupancy, colonisation, and persistence, with effects of time
-      since harvest, distance to edge, site clusters, and temporal variation. Community-level
-      hyperpriors partially pool information across species, and understory height enters only for
-      treated sites.</p>
-
-    <p>Because Stan cannot sample discrete latent states, I marginalised occupancy with a forward
-      algorithm. Composing annual transition matrices across years without surveys lets the model
-      handle irregular intervals directly.</p>
-
-    <details class="code">
-      <summary>dynocc_multispecies.stan — compound transition &amp; forward recursion</summary>
-      <pre><code class="lang-stan">// Compose annual transitions across unsurveyed years into one transition matrix
-for (t in (yr_prev + 1):yr) {
-  real phi_t = inv_logit(alpha_phi[sp] + beta_tsh_phi[sp, trt] * tsh[s, t]
-                         + beta_dte[sp, trt] * dte[s]
-                         + species_year_effect_phi[sp, trt, t]
-                         + cluster_effect[sp, clust]);
-  real gam_t = inv_logit(alpha_gam[sp] + beta_tsh_gam[sp, trt] * tsh[s, t]
-                         + beta_dte[sp, trt] * dte[s]
-                         + species_year_effect_gam[sp, trt, t]
-                         + cluster_effect[sp, clust]);
-
-  array[2, 2] real log_trans_t;
-  log_trans_t[1, 1] = log1m(gam_t);   log_trans_t[1, 2] = log(gam_t);
-  log_trans_t[2, 1] = log1m(phi_t);   log_trans_t[2, 2] = log(phi_t);
-
-  for (i in 1:2) for (j in 1:2)
-    log_trans_new[i, j] = log_sum_exp(log_trans_compound[i, 1] + log_trans_t[1, j],
-                                      log_trans_compound[i, 2] + log_trans_t[2, j]);
-  log_trans_compound = log_trans_new;
-}
-
-// Forward recursion: marginalise the latent occupancy state
-log_forward_new[1] = log_sum_exp(log_forward[1] + log_trans_compound[1, 1],
-                                 log_forward[2] + log_trans_compound[2, 1]) + log_p_data_z0;
-log_forward_new[2] = log_sum_exp(log_forward[1] + log_trans_compound[1, 2],
-                                 log_forward[2] + log_trans_compound[2, 2]) + log_p_data_z1;
-
-target += log_sum_exp(log_forward[1], log_forward[2]);</code></pre>
-    </details>
-
-    <div class="figrow">
-      <figure>
-        <img src="images/web/up-occupancy-trajectories.jpg" alt="Posterior occupancy trajectories by treatment for six songbird species, 2015–2025">
-        <figcaption>Posterior occupancy trajectories, 2015&ndash;2025, for each species under old forest
-          (OF), understory protection (UP), and conventional low-retention harvest (CLH). Bands are
-          95% credible intervals. Brown Creeper (BRCR) declines across all treatments; Winter Wren
-          (WIWR) converges; Tennessee Warbler (TEWA) tracks old forest closely under UP.</figcaption>
-      </figure>
-    </div>
-
-    <p style="margin-top:1.1rem"><strong>From sites to the landscape.</strong> I then used the
-      posterior estimates to project occupied-habitat equivalent for Brown Creeper across the
-      managed landbase under alternative understory-protection scenarios. The projections carry
-      the model uncertainty into the comparison instead of relying on point estimates.</p>
-
-    <div class="figrow">
-      <figure style="max-width:460px">
-        <img src="images/web/up-habitat-supply.jpg" alt="Projected Brown Creeper occupied habitat under three harvest scenarios">
-        <figcaption>Brown Creeper occupied-habitat equivalent projected over 22 years under current
-          practice (S1), no understory protection (S2), and maximum implementation (S3).</figcaption>
-      </figure>
-    </div>
-
-    <div class="meta">
-      <a href="https://github.com/IsabelleLebTay/UP-supports-songbirds">Code</a>
-      <a href="https://doi.org/10.5683/SP3/OZUBY9">Data (Borealis)</a>
-      <span>Stan · cmdstanr · loo</span>
-      <span>162 sites · 2015–2025</span>
-    </div>
-  </article>
-
-  <!-- 2. SEM -->
-  <article class="card">
-    <h3>How does stub retention affect open-canopy songbirds? <span class="badge">Published 2026</span></h3>
-    <p class="venue">Lebeuf-Taylor, Dhami &amp; Bayne — <em>Forest Ecology and Management</em></p>
-
-    <p><strong>The question.</strong> Stub retention could affect birds directly, by providing
-      structure they use, or indirectly, by changing the vegetation that regrows. A single
-      regression cannot separate those pathways, but they lead to different management
-      interpretations.</p>
-
-    <p><strong>What we did.</strong> We used piecewise structural equation models to separate
-      direct and vegetation-mediated effects for Lincoln's Sparrow, Dark-eyed Junco, Alder
-      Flycatcher, and Clay-colored Sparrow. I processed the recordings with HawkEars, selected
-      species-specific thresholds at 90% recall, and used RMS amplitude to limit detections to a
-      consistent survey area before fitting the models.</p>
-
-    <div class="figrow">
-      <figure>
-        <img src="images/web/stb-sem-paths.jpg" alt="Fitted structural equation model paths for four songbird species">
-        <figcaption>Fitted paths for each species. Stubbing (orange) affects vocal activity
-          (green) directly and through vegetation mediators (purple). The supported pathways
-          differ among species.</figcaption>
-      </figure>
-    </div>
-
-    <p><strong>What we found.</strong> Stub retention had limited short-term benefits for
-      open-canopy songbirds. Most of the supported effects acted through vegetation rather than
-      through the stubs themselves.</p>
-
-    <div class="meta">
-      <a href="https://doi.org/10.1016/j.foreco.2026.124022">Paper</a>
-      <a href="https://github.com/IsabelleLebTay/stubbing-songbird-vocal-activity">Code</a>
-      <a href="https://doi.org/10.5683/SP3/KCEUFD">Data (Borealis)</a>
-      <span>R · piecewiseSEM · Python</span>
-    </div>
-  </article>
-
-  <!-- 3. multi-scale -->
-  <article class="card">
-    <h3>At what spatial scale does landscape configuration matter? <span class="badge">Published 2026</span></h3>
-    <p class="venue">Lebeuf-Taylor, Martínez Lanfranco &amp; Bayne — <em>Landscape Ecology</em></p>
-
-    <p><strong>The question.</strong> Scale-of-effect analyses usually choose one radius for
-      measuring bird richness and then search for the best landscape extent. I wanted to know how
-      the answer changes when both extents vary.</p>
-
-    <p><strong>What I did.</strong> I fitted negative-binomial GLMMs across 13 response extents
-      (50–350 m), 232 landscape extents (50–500 m in 2 m steps), and five configuration metrics:
-      about 15,000 models in all. At each combination, I compared additive, interactive, and
-      polynomial fixed-effect structures.</p>
-
-    <p>I then modelled the optimal landscape extent as a smooth function of response extent using
-      a hierarchical GAM. I identified domain boundaries where the first derivative departed from
-      zero, with confidence intervals simulated from the fitted model.</p>
-
-    <div class="figrow">
-      <figure style="max-width:620px">
-        <img src="images/web/scale-effect-surfaces.jpg" alt="Effect-size response surfaces across landscape and response extent for five configuration metrics">
-        <figcaption>Effect size across every combination of landscape and response extent for each
-          configuration metric. Dotted ridgelines trace the scale of effect; a conventional
-          analysis considers only one slice of each surface.</figcaption>
-      </figure>
-    </div>
-
-    <div class="figrow">
-      <figure>
-        <img src="images/web/scale-domains.jpg" alt="HGAM fits of optimal landscape extent against response extent with domain boundaries">
-        <figcaption>HGAM fits of optimal landscape extent against response extent, with domain
-          boundaries (dotted) located where the first derivative departs from zero. Edge density
-          scales linearly; the others break into distinct domains.</figcaption>
-      </figure>
-    </div>
-
-    <details class="code">
-      <summary>2_scale_domains.Rmd — HGAM and simulation-based derivatives</summary>
-      <pre><code class="lang-r">hgam_model <- gam(
-  landscape_extent ~ s(response_extent, by = landscape_metric, bs = "fs", m = 2, k = 4) +
-    s(landscape_metric, bs = "re"),
-  data = long_df
-)
-
-# Finite-difference derivatives evaluated over posterior simulations of the smooth
-first_derivative  <- (pred_p_eps - pred_m_eps) / (2 * eps)
-second_derivative <- (pred_p_eps - 2 * pred_original + pred_m_eps) / (eps^2)
-
-newdat$first_deriv_median <- apply(first_derivative, 1, median)
-newdat$first_deriv_lower  <- apply(first_derivative, 1, quantile, 0.025)
-newdat$first_deriv_upper  <- apply(first_derivative, 1, quantile, 0.975)
-
-# Domain transitions: where the derivative CI excludes zero on both sides</code></pre>
-    </details>
-
-    <div class="meta">
-      <a href="https://doi.org/10.1007/s10980-026-02341-y">Paper</a>
-      <a href="https://github.com/IsabelleLebTay/boreal-songbird-scale-heterogeneity">Code</a>
-      <a href="https://doi.org/10.5683/SP3/RZ5DUQ">Data (Borealis)</a>
-      <span>392 sites · 2014–2023</span>
-    </div>
-  </article>
-
-  <!-- 4. ML — song score -->
-  <article class="card">
-    <h3>Can classifier scores predict bird counts? <span class="badge">In prep</span></h3>
-    <p class="venue">Lebeuf-Taylor, Knight &amp; Bayne — targeting <em>Methods in Ecology and Evolution</em></p>
-
-    <p><strong>The question.</strong> Acoustic classifiers can process large audio archives, but
-      turning their detections into counts still takes substantial manual validation. I am testing
-      whether the full distribution of classifier scores can predict expert-counted vocalisations
-      directly.</p>
-
-    <p><strong>What I am doing.</strong> I am using 5,016 one-minute Ovenbird recordings, each
-      annotated by an expert. The predictors describe the score distribution, amplitude-weighted
-      scores, ecoacoustic conditions, recorder identity, and the timing of detections. Because 78%
-      of recordings contain no Ovenbird, I compared a Poisson boosted regression tree with
-      hurdle-BRT and hurdle-BART models that treat occurrence and positive counts separately.
-      Cross-validation holds out whole sites.</p>
-
-    <p><strong>Results so far.</strong> The hurdle-BRT predicted held-out vocal activity at
-      r = 0.89, with 93% zero/non-zero accuracy and RMSE 1.1. The hurdle-BART performed similarly
-      but revealed systematic underprediction at high counts, helping identify recordings where
-      human review remains useful. Once trained, these models can be applied to new recordings
-      without validating every classifier detection.</p>
-
-    <p>To improve transferability, I excluded location, date, and time of day from the main
-      predictor set. They improve fit within this dataset, but could make the model learn the
-      ecology of the calibration data rather than a relationship that transfers to other years,
-      regions, and study designs.</p>
-
-    <div class="meta">
-      <span>R · gbm · pymc-bart</span>
-      <span>HawkEars v2.0</span>
-      <span>5,016 annotated recordings</span>
-      <span>Manuscript in preparation</span>
-    </div>
-  </article>
-
-  <!-- 5. truncation -->
-  <article class="card">
-    <h3>Making acoustic surveys comparable across forest conditions <span class="badge">Published 2025</span></h3>
-    <p class="venue">Lebeuf-Taylor, Knight &amp; Bayne — <em>Ornithological Applications</em> 127(1)</p>
-
-    <p><strong>The question.</strong> A microphone in an open harvested stand hears farther than
-      one under closed canopy. If we use unlimited-radius counts, we sample different areas at
-      different sites and mix the treatment effect with the effect of survey area.</p>
-
-    <p><strong>What I did.</strong> I modelled how song amplitude declines with distance as a
-      function of forest structure and song frequency. I then used the fitted relationship to
-      estimate the distance of each detection and limit all surveys to the same radius.</p>
-
-    <div class="figrow">
-      <figure>
-        <img src="images/web/truncation-uneven-sample.jpg" alt="Unequal effective detection radii across sites">
-        <figcaption>Unlimited-radius surveys sample unequal areas across stand types.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/web/sound-distance.jpg" alt="Sound attenuation with distance">
-        <figcaption>Amplitude&ndash;distance relationships underpinning the truncation.</figcaption>
-      </figure>
-    </div>
-
-    <p><strong>What we found.</strong> The analytical choice changed the conclusion. Retained
-      trees appeared to have little effect on bird abundance before truncation; after truncation,
-      the positive response of forest birds was clear.</p>
-
-    <div class="figrow">
-      <figure>
-        <img src="images/web/truncation-before.jpg" alt="Before truncation">
-        <figcaption><strong>A.</strong> Before truncation — no detectable response.</figcaption>
-      </figure>
-      <figure>
-        <img src="images/web/truncation-after.jpg" alt="After truncation">
-        <figcaption><strong>B.</strong> After truncation — the response is revealed.</figcaption>
-      </figure>
-    </div>
-
-    <div class="meta">
-      <a href="https://doi.org/10.1093/ornithapp/duae055">Paper</a>
-      <a href="https://github.com/IsabelleLebTay/Limited-amplitude">Python package</a>
-      <a href="1.%20Scripts/python/edr_curves_theory.ipynb">Attenuation theory</a>
-      <a href="1.%20Scripts/python/distance_truncation.ipynb">Truncation notebook</a>
-    </div>
-  </article>
-
-</div></section>
-
-<!-- ===================== SOFTWARE ===================== -->
-<section id="software"><div class="wrap">
-  <h2>Software &amp; tools</h2>
-  <p class="section-lead">I develop modular, reusable tools that can be adapted across projects
-    and workflows.</p>
-
-  <!-- ============================================================
-       HIDDEN: Geofetch / SyncroSim JS API.
-       Withheld pending written permission from ApexRMS.
-       To restore: delete this comment wrapper, fill in the description,
-       and add the architecture diagram.
-
-  <article class="card" style="margin-bottom:1.6rem">
-    <h3>Geofetch &amp; SyncroSim web API</h3>
-    <p class="venue">Developed for ApexRMS &middot; not publicly released</p>
-    <p>TODO: description of what Geofetch fetches and hands to SyncroSim, what the
-       JavaScript API exposes and who calls it, and how the two relate.</p>
-    <p>TODO: architecture diagram.</p>
-  </article>
-
-       ============================================================ -->
-
-  <div class="tools">
-    <div class="tool">
-      <h3>limited-amplitude</h3>
-      <p>Python package for applying amplitude-based distance truncation to acoustic bird
-        detections. It accounts for recorder model and canopy openness, then returns occurrence or
-        count matrices ready for modelling.</p>
-      <a href="https://github.com/IsabelleLebTay/Limited-amplitude">Repository →</a>
-    </div>
-
-    <div class="tool">
-      <h3>HawkEars validation interface</h3>
-      <p>Interactive Jupyter interface for validating acoustic detections. It combines stratified
-        sampling, spectrograms, audio playback, keyboard-driven labels, auto-save, and per-species
-        precision summaries. A drawing tool extracts time&ndash;frequency coordinates.</p>
-      <a href="https://github.com/IsabelleLebTay/HawkEars-validation-interface">Repository →</a>
-    </div>
-
-    <div class="tool">
-      <h3>wac2wav</h3>
-      <p>An existing command-line converter for Wildlife Acoustics' proprietary WAC format,
-        written in C. I added batch processing and adapted the original Linux-only program for
-        Windows.</p>
-      <a href="https://github.com/IsabelleLebTay/wac2wav">Repository →</a>
-    </div>
-
-    <div class="tool">
-      <h3>Epicollect5 batch downloader</h3>
-      <p>A short script that uses the Epicollect5 API to download a field season's photographs in
-        batches instead of one at a time.</p>
-      <a href="1.%20Scripts/python/Epicollect_media_request.py">Script →</a>
-    </div>
-
-  </div>
-</div></section>
-
-<!-- ===================== PUBLICATIONS ===================== -->
-<section id="publications"><div class="wrap">
-  <h2>Publications</h2>
-  <ol class="pubs">
-    <li>
-      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Knight, E., &amp; Bayne, E.</span>
-      <em>(in preparation)</em>.
-      <strong>Using acoustic classifier score distributions to estimate bird vocal activity.</strong>
-      Targeting <em>Methods in Ecology and Evolution</em>.
-    </li>
-    <li>
-      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Hart, T., Habib, T., &amp; Bayne, E.</span>
-      <em>(under review)</em>.
-      <strong>Understory protection harvest supports forest songbirds over time but does not
-      replace old forest for sensitive species.</strong>
-      <em>Ecological Applications</em>.
-      <a href="https://github.com/IsabelleLebTay/UP-supports-songbirds">Code</a> ·
-      <a href="https://doi.org/10.5683/SP3/OZUBY9">Data</a>
-    </li>
-    <li>
-      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Martínez Lanfranco, J. A., &amp; Bayne, E.</span>
-      (2026).
-      <strong>Configurational heterogeneity drives songbird diversity at distinct spatial scales
-      in managed boreal forests.</strong>
-      <em>Landscape Ecology</em>.
-      <a href="https://doi.org/10.1007/s10980-026-02341-y">10.1007/s10980-026-02341-y</a>
-    </li>
-    <li>
-      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Dhami, B., &amp; Bayne, E.</span>
-      (2026).
-      <strong>Limited short-term benefits of stub retention for open-canopy songbirds in
-      foothills forests.</strong>
-      <em>Forest Ecology and Management</em>.
-      <a href="https://doi.org/10.1016/j.foreco.2026.124022">10.1016/j.foreco.2026.124022</a>
-    </li>
-    <li>
-      <span class="authors"><span class="self">Lebeuf-Taylor, I.</span>, Knight, E., &amp; Bayne, E.</span>
-      (2025).
-      <strong>Improving bird abundance estimates in harvested forests with retention by limiting
-      detection radius through sound truncation.</strong>
-      <em>Ornithological Applications</em>, 127(1).
-      <a href="https://doi.org/10.1093/ornithapp/duae055">10.1093/ornithapp/duae055</a>
-    </li>
-  </ol>
-  <!-- TODO: add earlier publications, book chapters, or reports if you want the list complete -->
-</div></section>
-
-<!-- ===================== DATA & CODE ===================== -->
-<section id="data"><div class="wrap">
-  <h2>Data &amp; code availability</h2>
-  <p class="section-lead">Reproducibility matters to me. I organise scripts in run order,
-    document the files and variables, and archive the data whenever possible.</p>
-  <div class="tablescroll"><table>
-    <thead><tr><th>Project</th><th>Code</th><th>Archived data</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Understory protection &amp; forest songbirds</td>
-        <td><a href="https://github.com/IsabelleLebTay/UP-supports-songbirds">GitHub</a></td>
-        <td><a href="https://doi.org/10.5683/SP3/OZUBY9">10.5683/SP3/OZUBY9</a></td>
-      </tr>
-      <tr>
-        <td>Configurational heterogeneity &amp; scale domains</td>
-        <td><a href="https://github.com/IsabelleLebTay/boreal-songbird-scale-heterogeneity">GitHub</a></td>
-        <td><a href="https://doi.org/10.5683/SP3/RZ5DUQ">10.5683/SP3/RZ5DUQ</a></td>
-      </tr>
-      <tr>
-        <td>Stub retention &amp; vocal activity</td>
-        <td><a href="https://github.com/IsabelleLebTay/stubbing-songbird-vocal-activity">GitHub</a></td>
-        <td><a href="https://doi.org/10.5683/SP3/KCEUFD">10.5683/SP3/KCEUFD</a></td>
-      </tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<!-- ===================== FOOTER ===================== -->
-<footer id="contact"><div class="wrap">
-  <p><strong>Isabelle Lebeuf-Taylor</strong><br>
-     Department of Biological Sciences, University of Alberta<br>
-     <a href="mailto:lebeufta@ualberta.ca">lebeufta@ualberta.ca</a> ·
-     <a href="https://orcid.org/0000-0001-6809-7249">ORCID 0000-0001-6809-7249</a> ·
-     <a href="https://github.com/IsabelleLebTay">github.com/IsabelleLebTay</a></p>
-</div></footer>
-
-<script>
-// Minimal, dependency-free syntax highlighting for the Stan and R excerpts.
-(function () {
-  var KEYWORDS = {
-    stan: /\b(data|parameters|transformed|model|generated|quantities|functions|real|int|array|vector|matrix|for|in|if|else|while|return|target|lower|upper|print|reject)\b/,
-    r:    /\b(function|if|else|for|in|while|return|TRUE|FALSE|NULL|NA|library|apply|median|quantile|gam|s|data)\b/
-  };
-  var esc = function (s) {
-    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  };
-
-  document.querySelectorAll("pre code[class^='lang-']").forEach(function (el) {
-    var lang = el.className.replace("lang-", "");
-    var kw = KEYWORDS[lang];
-    if (!kw) return;
-
-    // One combined pass so tokens never nest or re-match.
-    var re = new RegExp(
-      "(\\/\\/[^\\n]*|#[^\\n]*)" +          // 1 comment
-      "|(\"(?:[^\"\\\\]|\\\\.)*\")" +       // 2 string
-      "|(\\b\\d+(?:\\.\\d+)?\\b)" +         // 3 number
-      "|" + kw.source,                       // 4 keyword
-      "g"
-    );
-
-    var src = el.textContent, out = "", last = 0, m;
-    while ((m = re.exec(src)) !== null) {
-      out += esc(src.slice(last, m.index));
-      var cls = m[1] ? "tok-com" : m[2] ? "tok-str" : m[3] ? "tok-num" : "tok-kw";
-      out += '<span class="' + cls + '">' + esc(m[0]) + "</span>";
-      last = m.index + m[0].length;
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
     }
-    out += esc(src.slice(last));
-    el.innerHTML = out;
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  let localAlternateSentinel = 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
   });
-})();
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp("https:\/\/isabellelebtay\.github\.io");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
 </script>
-</body>
-</html>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Isabelle Lebeuf-Taylor · Department of Biological Sciences, University of Alberta</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right"><a href="mailto:lebeufta@ualberta.ca">lebeufta@ualberta.ca</a> · <a href="https://orcid.org/0000-0001-6809-7249">ORCID</a> · <a href="https://github.com/IsabelleLebTay">GitHub</a> · <a href="https://scholar.google.ca/citations?hl=en&amp;user=cqlPex8AAAAJ">Scholar</a></div>
+  </div>
+</footer>
+
+
+
+</body></html>

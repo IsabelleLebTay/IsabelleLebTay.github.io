@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="The birds at the edge of a cutblock are mostly the birds from either side of it. I built an explicit adjacency expectation and tested what, if anything, the boundary itself adds.">
+
+<title>Isabelle Lebeuf-Taylor - Do harvest edges hold a bird community of their own?</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/web/favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<meta property="og:title" content="Isabelle Lebeuf-Taylor - Do harvest edges hold a bird community of their own?">
+<meta property="og:description" content="The birds at the edge of a cutblock are mostly the birds from either side of it. I built an explicit adjacency expectation and tested what, if anything, the boundary itself adds.">
+<meta property="og:image" content="https://isabellelebtay.github.io/images/web/edge-card.jpg">
+<meta property="og:site-name" content="Isabelle Lebeuf-Taylor">
+</head>
+
+<body class="nav-fixed fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Isabelle Lebeuf-Taylor</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html" rel="" target="">
+ <span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../research.html" rel="" target="">
+ <span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../doing-science.html" rel="" target="">
+ <span class="menu-text">On doing science</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../software.html" rel="" target="">
+ <span class="menu-text">Software</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../publications.html" rel="" target="">
+ <span class="menu-text">Publications</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/IsabelleLebTay" rel="" target=""><i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+ <span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../ILT_Compact_professional_cv.pdf" rel="" target="">
+ <span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Do harvest edges hold a bird community of their own?</h1>
+<p class="subtitle lead">Harvest edges · 189 transects · under review, Journal of Applied Ecology</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">edge effects</div>
+    <div class="quarto-category">occupancy</div>
+    <div class="quarto-category">Bayesian</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    The birds at the edge of a cutblock are mostly the birds from either side of it. I built an explicit adjacency expectation and tested what, if anything, the boundary itself adds.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<div class="plainly">
+<p><span class="label">In plain terms</span> <strong>Birds at the edge of a clearcut are mostly neighbours from either side</strong></p>
+<p>Logging initially creates sharp boundaries where the cut area meets the unlogged forest, but these edges soften as cut areas regrow. We found that for most boreal songbirds, these edges are not a special habitat of their own: the birds found at an edge are largely the birds that live on either side of it.</p>
+<p>Logging edges are widespread in Canada’s managed boreal forest, and forest managers worry that these impact birds on top of the area logged. Yet most of what we know about edges comes from forests next to cropland, whereas logged boreal forests grow back within a few decades. We asked whether birds respond to the edge itself, or simply to the two adjacent forests of different ages, and whether this changes as the logged area regrows.</p>
+<p>We placed sound recorders at 189 sites across Alberta’s boreal forest in Canada, next to areas logged 1 to 42 years earlier. At each site, we recorded birdsong at three spots: inside the logged area, at the edge, and inside the older forest. We identified birds from their songs. We then checked whether each species occurred at the edge as often as expected if it simply came from the two neighbouring habitats.</p>
+<p>Most of the 34 common species we studied matched this prediction. Only two were found at edges more often than expected, and that evidence was weak. Many species strongly favoured one side, affecting whether they were at harvest edges. One species switched sides as trees regrew. Over time, birds at edges became more like those of the older forest, but still differed after 42 years. Edges did not hold more species than the habitats on either side.</p>
+<p>For forest planners, this means birds near an edge can largely be predicted from the type and age of the forest on each side, rather than from a fixed “edge effect”. Because edge birds had not caught up with those of older forest after four decades, keeping older forest remains essential for species that depend on it.</p>
+</div>
+<details class="lang" lang="fr">
+<summary>
+Résumé vulgarisé — en français
+</summary>
+<p><strong>À la lisière d’une coupe forestière, les oiseaux sont surtout des habitants des zones avoisinantes</strong></p>
+<p>La coupe forestière crée des frontières nettes là où l’aire de coupe rencontre la forêt non coupée, mais ces lisières s’estompent à mesure que la forêt repousse. Nous avons constaté que, pour la plupart des oiseaux chanteurs de la forêt boréale, ces lisières ne constituent pas un habitat distinct&nbsp;: les oiseaux qu’on y trouve sont en grande partie ceux qui vivent de chaque côté de la lisière.</p>
+<p>Les lisières de coupe sont répandues dans la forêt boréale aménagée du Canada. Les gestionnaires forestiers craignent qu’elles aient un effet néfaste sur les oiseaux qui s’ajouterait à celui de la coupe elle-même. Pourtant, la plupart de nos connaissances sur les lisières provient de forêts bordées de terres agricoles, alors que les aires coupées dans la forêt boréale repoussent en quelques décennies. Nous nous sommes demandé si les oiseaux réagissent à la lisière elle-même ou simplement aux deux forêts adjacentes d’âges différents, et si cette réponse change à mesure que la forêt coupée se régénère.</p>
+<p>Nous avons installé des enregistreurs sonores à 189 sites répartis dans la forêt boréale en Alberta, au Canada, à proximité de forêts coupées entre 1 et 42 ans plus tôt, couvrant ainsi plusieurs décennies de repousse. À chaque site, nous avons enregistré le chant des oiseaux à trois endroits&nbsp;: dans l’aire de coupe, dans la forêt non coupée et à la lisière entre les deux. Nous avons identifié les oiseaux par leurs chants. Nous avons ensuite vérifié si chaque espèce était présente à la lisière aussi souvent qu’on s’y attendrait si elle provenait simplement des deux habitats avoisinants.</p>
+<p>La plupart des 34 espèces communes que nous avons étudiées venaient des zones avoisinantes. Seules deux espèces étaient présentes en lisière plus souvent que prévu, une tendance qui n’était que faiblement appuyée par les données. De nombreuses espèces démontraient une préférence importante pour l’un des deux côtés, ce qui influençait leur présence en lisière de coupe. Une espèce a changé de côté à mesure que les arbres repoussaient. Avec le temps, la communauté des oiseaux aux lisières ressemblait de plus en plus à celle de la forêt plus âgée, sans toutefois y ressembler entièrement même au bout de 42 ans de repousse. Les lisières n’abritaient pas plus d’espèces que les habitats situés de part et d’autre.</p>
+<p>Pour les planificateurs forestiers, cela signifie qu’on peut en grande partie prédire quels oiseaux fréquentent une lisière en fonction du type et de l’âge de la forêt de chaque côté, plutôt qu’à partir d’un «&nbsp;effet de lisière&nbsp;» particulier. Comme les oiseaux des lisières ne ressemblaient toujours pas entièrement à ceux de la forêt plus âgée après quatre décennies, le maintien de forêts plus âgées demeure essentiel pour les espèces qui en dépendent.</p>
+</details>
+<figure class="fig figure">
+<img src="../../images/web/edge-graphical-abstract.jpg" alt="Graphical abstract: bird communities at harvest edges are a mix of the two adjoining stands, across 189 transects in boreal Alberta" class="figure-img">
+<figcaption class="figure-caption">
+Three recorders per transect — inside the cut, at the boundary, and inside the mature forest — repeated across 189 harvest edges aged 1 to 42 years.
+</figcaption>
+</figure>
+<section id="the-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-question">The question</h2>
+<p>Harvest edges are everywhere in the managed boreal, and planners are asked to account for them on top of the area actually cut. But most of what we know about edges comes from forests that meet farmland, where the contrast is sharp and permanent. Boreal cutblocks grow back, and the contrast closes with them.</p>
+<p>Two explanations usually get bundled together. Under an <em>ecotonal</em> effect, the boundary has properties of its own that birds are drawn to or avoid. Under an <em>adjacency</em> effect, a bird is at the edge simply because part of the area sampled there is the habitat it already prefers. These imply different management: the first makes edge configuration a lever in its own right, the second makes it a consequence of what you put on either side. Separating them needs an explicit expectation for what an edge should hold if nothing special were happening there — and most designs, which compare the edge to the forest interior alone, do not have one.</p>
+</section>
+<section id="what-i-did" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-did">What I did</h2>
+<p>189 transects across boreal and hemiboreal Alberta, each crossing a harvest edge 1 to 42 years old, with roughly half beside aspen-dominated and half beside spruce-dominated mature forest. Three autonomous recorders per transect: 150 m into the cut, at the boundary, and 150 m into the mature forest. Detections were truncated to a 150 m radius — the largest that keeps the two interior samples from overlapping each other.</p>
+<p>The species-level model is a Bayesian multi-species occupancy model for the 34 passerines detected at 5% or more of transects, fitted in Stan, with three latent factors for residual associations among species. It uses a complementary log–log link, which puts the linear predictor on the log-intensity scale, and that is what makes the test possible: intensities average, occupancy probabilities do not. Because the edge recorder sits on the boundary, about half its sampling area lies in each stand, so the adjacency-only expectation for the edge is the mean of the two interior intensities on the same transect. The edge coefficient is then the departure from that expectation, and its interaction with stand age is how that departure changes as the cut regenerates.</p>
+<figure class="fig figure">
+<img src="../../images/web/edge-coefficients.jpg" alt="Species-level posterior coefficients for adjacency and edge departure, on the same log-intensity scale" class="figure-img">
+<figcaption class="figure-caption">
+Adjacency (a) and edge departure (b) on the same scale, with time since harvest (c) and the two interactions (d, e). Black intervals exclude zero. The two panels are the whole argument: species differ strongly in which side they prefer, and barely at all in their response to the boundary itself.
+</figcaption>
+</figure>
+</section>
+<section id="adjacency-not-ecotone" class="level2">
+<h2 class="anchored" data-anchor-id="adjacency-not-ecotone">Adjacency, not ecotone</h2>
+<p>Of the 34 species, 22 had a credible edge response, and 21 of those were adjacency. Nine were associated with the mature forest — most strongly Canada Warbler, Golden-crowned Kinglet and Black-throated Green Warbler — and seven with the cut, led by Alder Flycatcher, Orange-crowned Warbler and Clay-colored Sparrow. The typical adjacency effect was about 4.6 times the size of a typical edge departure, and species varied about six times more in the first than in the second.</p>
+<p>Only two species departed credibly from the adjacency expectation: Tennessee Warbler, at roughly 1.5 times the expected occurrence intensity, and Yellow-rumped Warbler, whose departure grew with stand age. Both were sensitive to the prior on the edge coefficients and did not survive tighter priors or hierarchical pooling, so I report them as weak evidence rather than a result. Conclusions held when the harvest share of the edge sampling area was varied from 40% to 60%.</p>
+<figure class="fig figure">
+<img src="../../images/web/edge-species-curves.jpg" alt="Predicted occupancy and posterior contrasts across time since harvest for four species" class="figure-img">
+<figcaption class="figure-caption">
+Four species with distinct patterns. Alder Flycatcher is harvest-associated with no edge departure; Tennessee and Yellow-rumped Warbler carry the two credible departures; Ovenbird reverses which side of the boundary it prefers as the canopy closes.
+</figcaption>
+</figure>
+</section>
+<section id="what-regeneration-changes" class="level2">
+<h2 class="anchored" data-anchor-id="what-regeneration-changes">What regeneration changes</h2>
+<p>Nine species shifted which side they favoured as stands aged, seven toward the forest and two toward the cut. Ovenbird reversed outright: it preferred mature forest beside young harvests, then overtook that preference in the regenerating stand after about twenty years, as the canopy closed.</p>
+<p>At the community level, edge assemblages started out harvest-like and became forest-like with regeneration, while the contrast between the two adjoining stands shrank. They never converged: dissimilarity between the cut and the mature forest was still 0.51 at 42 years. Edges did not hold more species than the stands on either side — diversity there was intermediate, and declined with regeneration along with the cut, while mature-forest interiors stayed roughly flat.</p>
+<figure class="fig figure">
+<img src="../../images/web/edge-dissimilarity.jpg" alt="Abundance-weighted compositional dissimilarity between each pair of transect positions against years since harvest" class="figure-img">
+<figcaption class="figure-caption">
+Abundance-weighted dissimilarity (Hill q = 2) for each pair of positions. The edge trades places: more like the cut when the cut is young, more like the forest once it has grown back, with the two stands still well apart after four decades.
+</figcaption>
+</figure>
+<details class="tech">
+<summary>
+Technical detail — the adjacency null on the log-intensity scale
+</summary>
+<p>The cloglog link gives <code>ψ = 1 − exp(−λ)</code>, so the linear predictor is <code>log λ</code>, the expected number of individuals in the sampling area. The adjacency contrast is split symmetrically around the two interiors, and the edge expectation is the mean of the two intensities — an average over counts, not over probabilities.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode stan code-with-copy"><code class="sourceCode stan"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Harvest and forest interiors: the adjacency contrast, split symmetrically</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>eta_harvest = alpha[s] + b_tsh[s] * tsh[j]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>              + b_H[s] * spruce_H[j] + b_F[s] * spruce_F[j]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>              + Lambda[s] * f[j]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>              - <span class="fl">0.5</span> * (b_adj[s] + b_adj_tsh[s] * tsh[j]);</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>eta_forest  = alpha[s] + b_tsh[s] * tsh[j]</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>              + b_H[s] * spruce_H[j] + b_F[s] * spruce_F[j]</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>              + Lambda[s] * f[j]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>              + <span class="fl">0.5</span> * (b_adj[s] + b_adj_tsh[s] * tsh[j]);</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">// Edge: log((lambda_harvest + lambda_forest) / 2), then the departure from it</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>eta_edge    = log_sum_exp(eta_harvest, eta_forest) - log(<span class="dv">2</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>              + b_edge[s] + b_edge_tsh[s] * tsh[j];</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>b_edge</code> of zero means the edge holds exactly what the two adjoining stands predict. Intercepts, adjacency terms and detection coefficients are partially pooled toward a community mean; the two departure coefficients are given independent <code>normal(0, 0.5)</code> priors instead, so that a community-level edge response cannot be borrowed into species with few detections.</p>
+</details>
+<div class="meta">
+<ul>
+<li><a href="https://github.com/IsabelleLebTay/regenerating-harvest-edges">Code</a></li>
+<li><a href="https://doi.org/10.5683/SP4/FH7WY6">Data (Borealis)</a></li>
+<li>Stan · cmdstanr · glmmTMB</li>
+<li>189 transects · 1–42 years post-harvest</li>
+<li>Under review, <em>Journal of Applied Ecology</em></li>
+</ul>
+</div>
+<p><em>Lebeuf-Taylor, Lebeuf-Taylor &amp; Bayne — under review.</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  let localAlternateSentinel = 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var filterRegex = new RegExp("https:\/\/isabellelebtay\.github\.io");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+          // target, if specified
+          link.setAttribute("target", "_blank");
+      }
+    }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">Isabelle Lebeuf-Taylor · Department of Biological Sciences, University of Alberta</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right"><a href="mailto:lebeufta@ualberta.ca">lebeufta@ualberta.ca</a> · <a href="https://orcid.org/0000-0001-6809-7249">ORCID</a> · <a href="https://github.com/IsabelleLebTay">GitHub</a> · <a href="https://scholar.google.ca/citations?hl=en&amp;user=cqlPex8AAAAJ">Scholar</a></div>
+  </div>
+</footer>
+
+
+
+</body></html>

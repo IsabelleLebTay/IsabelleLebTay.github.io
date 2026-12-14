@@ -1,0 +1,282 @@
+[
+  {
+    "objectID": "posts/statistics-sandbox/index.html",
+    "href": "posts/statistics-sandbox/index.html",
+    "title": "Statistics is a sandbox",
+    "section": "",
+    "text": "Stats, or more boringly ‘data analysis’, is a cognitive plane on which to play around with ideas in abstract ways. It lets our minds interact with the world, beyond our five senses. It is one of the greatest inventions of humanity.\nWe can imagine our way through concepts, formalise steps along the way to alleviate cognitive overload, then see whether the concrete world agrees with our ideas. In other words, we build a mental model — birds will probably use this cutblock after 10 years, if there are a few 100-year-old trees in it — formalise it with a statistical model — my likelihood conditional on the data — then check whether that model captures reality.\nThere is an art to statistics, because we operate under an enormous amount of uncertainty: both in how well we happen to capture reality (a.k.a. data collection), and in how well our idea of what is going on relates to reality (our models).\nIt is also uncomfortable, because we will never be able to prove our model of reality. Some very clever minds develop tools for practitioners, like me, to run our models and data through a battery of tests to pile evidence on the reliability of our hypotheses."
+  },
+  {
+    "objectID": "posts/statistics-sandbox/index.html#the-thing-we-fail-to-teach",
+    "href": "posts/statistics-sandbox/index.html#the-thing-we-fail-to-teach",
+    "title": "Statistics is a sandbox",
+    "section": "The thing we fail to teach",
+    "text": "The thing we fail to teach\nA weakness of teaching statistics is that we fail to share the secret that it is an imaginary world, a sandbox, where we make the rules, and learn about the world by confronting our rules to reality. It is built by inquisitive minds, and must be excruciatingly rebuilt within one’s own mind, every single time.\n\nThe greatest failure in teaching statistics is in claiming that statistics is defined by the symbols, the jargon, the formulae. Ever heard that the map is not the territory?\n\nThese symbols and formulae are our best attempts at describing someone’s cool discovery, which sits beautifully in their minds. Until we find a way to telepathically link ideas, we are limited to sharing them by writing them down in precise ways, shipping them with precise explanations, then picking them up and playing with the concepts in our minds until it clicks into place."
+  },
+  {
+    "objectID": "projects/stub-retention/index.html",
+    "href": "projects/stub-retention/index.html",
+    "title": "Do broken-off trees left in a cutblock help the birds that move in?",
+    "section": "",
+    "text": "In plain terms When a stand is harvested, operators sometimes leave stubs — trees snapped off part-way up rather than removed. The idea is that a cutblock dotted with standing stubs gives birds something to perch on, sing from and nest in.\nThere are two ways that could work. The stubs might matter to birds directly, or they might matter because they change what grows back underneath. Those sound similar but lead to opposite advice: if the benefit is indirect, you could get it another way. We separated the two pathways and found the short-term benefit was small, and what benefit there was came mostly through the vegetation, not the stubs themselves."
+  },
+  {
+    "objectID": "projects/stub-retention/index.html#the-question",
+    "href": "projects/stub-retention/index.html#the-question",
+    "title": "Do broken-off trees left in a cutblock help the birds that move in?",
+    "section": "The question",
+    "text": "The question\nStub retention could affect birds directly, by providing structure they use, or indirectly, by changing the vegetation that regrows. A single regression cannot separate those pathways, but they lead to different management interpretations."
+  },
+  {
+    "objectID": "projects/stub-retention/index.html#what-we-did",
+    "href": "projects/stub-retention/index.html#what-we-did",
+    "title": "Do broken-off trees left in a cutblock help the birds that move in?",
+    "section": "What we did",
+    "text": "What we did\nWe used piecewise structural equation models to separate direct and vegetation-mediated effects for Lincoln’s Sparrow, Dark-eyed Junco, Alder Flycatcher, and Clay-colored Sparrow. I processed the recordings with HawkEars, selected species-specific thresholds at 90% recall, and used RMS amplitude to limit detections to a consistent survey area before fitting the models — the same truncation approach developed in the earlier paper.\n\n\n\nFitted paths for each species. Stubbing (orange) affects vocal activity (green) directly and through vegetation mediators (purple). The supported pathways differ among species.\n\n\n\nStub retention had limited short-term benefits for open-canopy songbirds. Most of the supported effects acted through vegetation rather than through the stubs themselves.\n\n\n\nPaper\nCode\nData (Borealis)\nR · piecewiseSEM · Python\n\n\nLebeuf-Taylor, Dhami & Bayne — Forest Ecology and Management, 2026."
+  },
+  {
+    "objectID": "projects/scale-domains/index.html",
+    "href": "projects/scale-domains/index.html",
+    "title": "How far around a bird community affected by logging does the landscape matter?",
+    "section": "",
+    "text": "In plain terms When we ask whether a fragmented landscape affects birds, we have to decide how big a circle to draw around each recording site — 200 m? 500 m? The honest answer is that nobody knows, so the convention is to try many circles and keep the one that fits best.\nBut there are two circles, not one: the area the birds are counted in, and the area the landscape is measured in. Almost everyone fixes the first and searches over the second. I let both vary, fitted about 15,000 models, and found that the “best” landscape size depends on how big you made the bird circle. For most landscape measures, the relationship is not smooth — it breaks into distinct bands, or domains. Pick one circle and you are seeing a single slice of a surface, with no way to know whether it is representative."
+  },
+  {
+    "objectID": "projects/scale-domains/index.html#the-question",
+    "href": "projects/scale-domains/index.html#the-question",
+    "title": "How far around a bird community affected by logging does the landscape matter?",
+    "section": "The question",
+    "text": "The question\nScale-of-effect analyses usually choose one radius for measuring bird richness and then search for the best landscape extent. I wanted to know how the answer changes when both extents vary."
+  },
+  {
+    "objectID": "projects/scale-domains/index.html#what-i-did",
+    "href": "projects/scale-domains/index.html#what-i-did",
+    "title": "How far around a bird community affected by logging does the landscape matter?",
+    "section": "What I did",
+    "text": "What I did\nI fitted negative-binomial GLMMs across 13 response extents (50–350 m), 232 landscape extents (50–500 m in 2 m steps), and five configuration metrics: about 15,000 models in all. At each combination, I compared additive, interactive, and polynomial fixed-effect structures.\nI then modelled the optimal landscape extent as a smooth function of response extent using a hierarchical GAM, and identified domain boundaries where the first derivative departed from zero, with confidence intervals simulated from the fitted model.\n\n\n\nEffect size across every combination of landscape and response extent for each configuration metric. Dotted ridgelines trace the scale of effect; a conventional analysis considers only one slice of each surface.\n\n\n\n\n\nHGAM fits of optimal landscape extent against response extent, with domain boundaries (dotted) located where the first derivative departs from zero. Edge density scales linearly; the others break into distinct domains.\n\n\n\n\nTechnical detail — HGAM and simulation-based derivatives\n\nhgam_model &lt;- gam(\n  landscape_extent ~ s(response_extent, by = landscape_metric, bs = \"fs\", m = 2, k = 4) +\n    s(landscape_metric, bs = \"re\"),\n  data = long_df\n)\n\n# Finite-difference derivatives evaluated over posterior simulations of the smooth\nfirst_derivative  &lt;- (pred_p_eps - pred_m_eps) / (2 * eps)\nsecond_derivative &lt;- (pred_p_eps - 2 * pred_original + pred_m_eps) / (eps^2)\n\nnewdat$first_deriv_median &lt;- apply(first_derivative, 1, median)\nnewdat$first_deriv_lower  &lt;- apply(first_derivative, 1, quantile, 0.025)\nnewdat$first_deriv_upper  &lt;- apply(first_derivative, 1, quantile, 0.975)\n\n# Domain transitions: where the derivative CI excludes zero on both sides\n\n\n\nPaper\nCode\nData (Borealis)\nR · glmmTMB · mgcv\n392 sites · 2014–2023\n\n\nLebeuf-Taylor, Martínez Lanfranco & Bayne — Landscape Ecology, 2026."
+  },
+  {
+    "objectID": "projects/classifier-counts/index.html",
+    "href": "projects/classifier-counts/index.html",
+    "title": "Can a computer’s confidence stand in for a human listening?",
+    "section": "",
+    "text": "In plain terms A deep-learning classifier can listen to a season of recordings in an afternoon and flag every place it thinks it heard an Ovenbird, with a confidence score attached to each one. The catch is that nobody trusts those scores enough to use them directly, so a human still ends up checking thousands of clips.\nI am asking whether the pattern of scores across a whole recording — not just the highest one — carries enough information to predict what a human expert would have counted. Because most recordings contain no Ovenbird at all, the model has to handle “none” and “how many” as separate questions. So far it works well, and it also tells you which recordings it is unsure about, which is exactly where human listening is worth spending."
+  },
+  {
+    "objectID": "projects/classifier-counts/index.html#the-question",
+    "href": "projects/classifier-counts/index.html#the-question",
+    "title": "Can a computer’s confidence stand in for a human listening?",
+    "section": "The question",
+    "text": "The question\nAcoustic classifiers can process large audio archives, but turning their detections into counts still takes substantial manual validation. I am testing whether the full distribution of classifier scores can predict expert-counted vocalisations directly."
+  },
+  {
+    "objectID": "projects/classifier-counts/index.html#what-i-am-doing",
+    "href": "projects/classifier-counts/index.html#what-i-am-doing",
+    "title": "Can a computer’s confidence stand in for a human listening?",
+    "section": "What I am doing",
+    "text": "What I am doing\nI am using 5,016 one-minute Ovenbird recordings, each annotated by an expert. The predictors describe the score distribution, amplitude-weighted scores, ecoacoustic conditions, recorder identity, and the timing of detections. Because 78% of recordings contain no Ovenbird, I compared a Poisson boosted regression tree with hurdle-BRT and hurdle-BART models that treat occurrence and positive counts separately. Cross-validation holds out whole sites."
+  },
+  {
+    "objectID": "projects/classifier-counts/index.html#results-so-far",
+    "href": "projects/classifier-counts/index.html#results-so-far",
+    "title": "Can a computer’s confidence stand in for a human listening?",
+    "section": "Results so far",
+    "text": "Results so far\nThe hurdle-BRT predicted held-out vocal activity at r = 0.89, with 93% zero/non-zero accuracy and RMSE 1.1. The hurdle-BART performed similarly but revealed systematic underprediction at high counts, helping identify recordings where human review remains useful. Once trained, these models can be applied to new recordings without validating every classifier detection.\nTo improve transferability, I excluded location, date, and time of day from the main predictor set. They improve fit within this dataset, but could make the model learn the ecology of the calibration data rather than a relationship that transfers to other years, regions, and study designs.\n\n\n\nWhat the recorder is pointed at. An Ovenbird singing somewhere in here becomes a score between 0 and 1, and the question is how much that score knows.\n\n\n\n\nR · gbm · pymc-bart\nHawkEars v2.0\n5,016 annotated recordings\nManuscript in preparation\n\n\nLebeuf-Taylor, Knight & Bayne — targeting Methods in Ecology and Evolution."
+  },
+  {
+    "objectID": "software.html",
+    "href": "software.html",
+    "title": "Software",
+    "section": "",
+    "text": "Most of these came out of a problem in one of the research projects and then turned out to be useful more than once."
+  },
+  {
+    "objectID": "software.html#limited-amplitude",
+    "href": "software.html#limited-amplitude",
+    "title": "Software",
+    "section": "limited-amplitude",
+    "text": "limited-amplitude\nPython package for applying amplitude-based distance truncation to acoustic bird detections. It accounts for recorder model and canopy openness, then returns occurrence or count matrices ready for modelling.\nBuilt for the sound-truncation project.\nRepository →"
+  },
+  {
+    "objectID": "software.html#hawkears-validation-interface",
+    "href": "software.html#hawkears-validation-interface",
+    "title": "Software",
+    "section": "HawkEars validation interface",
+    "text": "HawkEars validation interface\nInteractive Jupyter interface for validating acoustic detections. It combines stratified sampling, spectrograms, audio playback, keyboard-driven labels, auto-save, and per-species precision summaries. A drawing tool extracts time–frequency coordinates.\nRepository →"
+  },
+  {
+    "objectID": "software.html#wac2wav",
+    "href": "software.html#wac2wav",
+    "title": "Software",
+    "section": "wac2wav",
+    "text": "wac2wav\nAn existing command-line converter for Wildlife Acoustics’ proprietary WAC format, written in C. I added batch processing and adapted the original Linux-only program for Windows.\nRepository →"
+  },
+  {
+    "objectID": "software.html#epicollect5-batch-downloader",
+    "href": "software.html#epicollect5-batch-downloader",
+    "title": "Software",
+    "section": "Epicollect5 batch downloader",
+    "text": "Epicollect5 batch downloader\nA short script that uses the Epicollect5 API to download a field season’s photographs in batches instead of one at a time.\nScript →"
+  },
+  {
+    "objectID": "software.html#data-and-code-availability",
+    "href": "software.html#data-and-code-availability",
+    "title": "Software",
+    "section": "Data and code availability",
+    "text": "Data and code availability\nReproducibility matters to me. I organise scripts in run order, document the files and variables, and archive the data whenever possible.\n\n\n\nProject\nCode\nArchived data\n\n\n\n\nUnderstory protection & forest songbirds\nGitHub\n10.5683/SP3/OZUBY9\n\n\nConfigurational heterogeneity & scale domains\nGitHub\n10.5683/SP3/RZ5DUQ\n\n\nStub retention & vocal activity\nGitHub\n10.5683/SP3/KCEUFD"
+  },
+  {
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
+    "section": "",
+    "text": "Each project below has a plain-language summary first and the methodological detail underneath it.\n\n\n\n\n\n\n\n\n\n\nDoes spruce retention keep old-forest birds around?\n\n\nUnderstory protection harvest · 162 sites · 2015–2025\n\n\n\noccupancy\n\n\nBayesian\n\n\nforest management\n\n\n\nEleven years of recordings from a harvest that is designed to leave the forest floor intact — and what six songbird species did in response.\n\n\n\n\n\n\n\n\n\n\n\n\n\nDo harvest edges hold a bird community of their own?\n\n\nHarvest edges · 189 transects · under review, Journal of Applied Ecology\n\n\n\nedge effects\n\n\noccupancy\n\n\nBayesian\n\n\n\nThe birds at the edge of a cutblock are mostly the birds from either side of it. I built an explicit adjacency expectation and tested what, if anything, the boundary itself…\n\n\n\n\n\n\n\n\n\n\n\n\n\nHow far around a bird community affected by logging does the landscape matter?\n\n\nScale of effect · 392 sites · Landscape Ecology (2026)\n\n\n\nspatial scale\n\n\nGLMM\n\n\nGAM\n\n\n\nStudies of landscape effects on birds pick one radius and search for the best one. I let both the bird’s neighbourhood and the landscape vary, and the answer changed.\n\n\n\n\n\n\n\n\n\n\n\n\n\nDo broken-off trees left in a cutblock help the birds that move in?\n\n\nStub retention · structural equation models · Forest Ecology and Management (2026)\n\n\n\nstructural equation models\n\n\nretention\n\n\nacoustics\n\n\n\nStubs could help birds directly, as perches and nest sites, or indirectly, by changing what regrows. Those are different management stories, so I separated them.\n\n\n\n\n\n\n\n\n\n\n\n\n\nA microphone in a clearcut hears farther than one in the forest\n\n\nDistance truncation · Ornithological Applications 127(1), 2025\n\n\n\nacoustics\n\n\ndetectability\n\n\nmethods\n\n\n\nIf you count every bird a recorder can hear, you are sampling a bigger area in open stands than in closed ones — and that difference can hide the effect you are looking for.\n\n\n\n\n\n\n\n\n\n\n\n\n\nCan a computer’s confidence stand in for a human listening?\n\n\nClassifier scores to counts · in preparation\n\n\n\nmachine learning\n\n\nacoustics\n\n\nin prep\n\n\n\nAcoustic classifiers find birds in audio but still need manual checking. I am testing whether the whole distribution of their confidence scores can predict what an expert…\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Isabelle Lebeuf-Taylor",
+    "section": "",
+    "text": "I am an observer of nature, an awed witness to its magic and wonder. I see, hear, and measure how living things use the finite space of our planet in infinitely complex ways. I let my curiosity wander and follow their path, peeking into their private lives with a carefully open mind, so they may tell me what guides them. Thus, I am an ecologist.\n\n\n\nlebeufta@ualberta.ca\nORCID\nGitHub\nGoogle Scholar\nCV (PDF)"
+  },
+  {
+    "objectID": "index.html#listening-to-the-boreal",
+    "href": "index.html#listening-to-the-boreal",
+    "title": "Isabelle Lebeuf-Taylor",
+    "section": "Listening to the boreal",
+    "text": "Listening to the boreal\nI have listened to birds in the boreal forest, this vast biome in which Homo sapiens still have limited influence. They are the subject of my PhD: how do bird populations change their use of space when the resources dramatically change, like when we log?\n\n\n\n\nDeploying an autonomous recording unit. It will listen for a season without me.\n\n\n\n\n\nUsing ARUs, we can survey at ever greater spatial and temporal scales, and tease new insights from recording data.\n\n\n\n\n\n\nUs humans have a fruitful obsession with these critters, and have amassed enormous knowledge about their preferences, where they live, how they breed, what types of vegetation matter to them, and how far they will go to find these wildlands.\nSo, I can ask: are species responding in unexpected ways? For example, we know some species need many decades before they return to a cut forest. What will make them come sooner? Trees left standing in the cut, it turns out — though you only see it once you correct for how far a microphone hears.\n\n\n\n\nThe working boreal from above: cutblocks, retention patches, seismic lines and remnant forest, all within a few kilometres.\n\n\n\n\n\nAnd the kind of question I end up drawing on top of it: how far from a cut edge does a sensitive bird settle, and does it matter how sharp that edge is?\n\n\n\nRead the research →"
+  },
+  {
+    "objectID": "index.html#a-fondness-for-the-instruments",
+    "href": "index.html#a-fondness-for-the-instruments",
+    "title": "Isabelle Lebeuf-Taylor",
+    "section": "A fondness for the instruments",
+    "text": "A fondness for the instruments\nI have a particular affinity for the methods with which we attempt to capture reality and dynamic processes. I love the elegance and flexibility of statistics. Stats, or more boringly ‘data analysis’, is a cognitive plane on which to play around with ideas in abstract ways. It lets our minds interact with the world, beyond our five senses. It is one of the greatest inventions of humanity.\n\n\n\nThe two halves of the job.\n\n\nStatistics is a sandbox → — what I think statistics actually is, at more length than belongs on a front page.\nOr go straight to the work: software I build · publications."
+  },
+  {
+    "objectID": "index.html#sensing",
+    "href": "index.html#sensing",
+    "title": "Isabelle Lebeuf-Taylor",
+    "section": "Can we measure in numbers and distributions what we can see, hear, sense, and feel in these places?",
+    "text": "Can we measure in numbers and distributions what we can see, hear, sense, and feel in these places?"
+  },
+  {
+    "objectID": "doing-science.html",
+    "href": "doing-science.html",
+    "title": "On doing science",
+    "section": "",
+    "text": "epistemology\n\n\nteaching\n\n\n\n\nOn models as imagined worlds, and why the formulae are not the thing. Statistics is a cognitive plane where we make the rules, then confront them with reality.\n\n\n\n\n \n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "doing-science.html#what-ive-been-reading",
+    "href": "doing-science.html#what-ive-been-reading",
+    "title": "On doing science",
+    "section": "What I’ve been reading",
+    "text": "What I’ve been reading\n\n\nMathematica: A Secret World of Intuition and Curiosity David Bessis, translated by Kevin Frey · Yale University Press, 2024\nOne of the most formative books I have read. It came to me at a time when I was already shifting my thinking in this direction, after years of thinking, reading, thinking, reading. He laid out the ideas so beautifully, in such an intuitive way, that I immediately saw, as a stats practitioner, that he was on the money.\nClosest to Statistics is a sandbox."
+  },
+  {
+    "objectID": "publications.html",
+    "href": "publications.html",
+    "title": "Publications",
+    "section": "",
+    "text": "Google Scholar · ORCID 0000-0001-6809-7249\nLebeuf-Taylor, I., Hart, T., Habib, T., & Bayne, E. (accepted). Understory protection supports forest songbirds but does not offset regional fire-driven losses to old forest occupancy. Ecological Applications. Project page · Code · Data\nLebeuf-Taylor, E.*, Lebeuf-Taylor, I.*, Cottenie, K., & Sutton, A. (accepted). A macroecological roadmap for host–microbiome community dynamics. Ecosphere.\nLebeuf-Taylor, I., Dhami, B., & Bayne, E. (2026). Limited short-term benefits of stub retention for open-canopy songbirds in foothills forests. Forest Ecology and Management, 618, 124022. 10.1016/j.foreco.2026.124022 · Project page\nLebeuf-Taylor, I., Martínez Lanfranco, J. A., & Bayne, E. (2026). Configurational heterogeneity drives songbird diversity at distinct spatial scales in managed boreal forests. Landscape Ecology, 41(5). 10.1007/s10980-026-02341-y · Project page\nMeyhoff, S., Martínez Lanfranco, J. A., Lebeuf-Taylor, I., Knight, E., & Bayne, E. (2026). Spatiotemporal dynamics in scale of effect: Multi-scale habitat associations of three large grazers across the growing season. Journal of Animal Ecology.\nFranceschini, A., Hart, T., Lebeuf-Taylor, I., & Bayne, E. (2026). Small mammal responses to vegetation recovery on seismic lines in Alberta’s boreal forest. Journal of Mammalogy.\nLebeuf-Taylor, I., Knight, E., & Bayne, E. (2025). Improving bird abundance estimates in harvested forests with retention by limiting detection radius through sound truncation. Ornithological Applications, 127(1). 10.1093/ornithapp/duae055 · Project page\n* Co-first authors"
+  },
+  {
+    "objectID": "publications.html#in-progress",
+    "href": "publications.html#in-progress",
+    "title": "Publications",
+    "section": "In progress",
+    "text": "In progress\nLebeuf-Taylor, I., Lebeuf-Taylor, E., & Bayne, E. (under review). Contrast between adjoining stands drives timber harvest edge effects on boreal birds. Journal of Applied Ecology. Project page · Code · Data\nLebeuf-Taylor, I., Knight, E., & Bayne, E. (in preparation). Using acoustic classifier score distributions to estimate bird vocal activity. Targeting Methods in Ecology and Evolution. Project page"
+  },
+  {
+    "objectID": "projects/harvest-edges/index.html",
+    "href": "projects/harvest-edges/index.html",
+    "title": "Do harvest edges hold a bird community of their own?",
+    "section": "",
+    "text": "In plain terms Birds at the edge of a clearcut are mostly neighbours from either side\nLogging initially creates sharp boundaries where the cut area meets the unlogged forest, but these edges soften as cut areas regrow. We found that for most boreal songbirds, these edges are not a special habitat of their own: the birds found at an edge are largely the birds that live on either side of it.\nLogging edges are widespread in Canada’s managed boreal forest, and forest managers worry that these impact birds on top of the area logged. Yet most of what we know about edges comes from forests next to cropland, whereas logged boreal forests grow back within a few decades. We asked whether birds respond to the edge itself, or simply to the two adjacent forests of different ages, and whether this changes as the logged area regrows.\nWe placed sound recorders at 189 sites across Alberta’s boreal forest in Canada, next to areas logged 1 to 42 years earlier. At each site, we recorded birdsong at three spots: inside the logged area, at the edge, and inside the older forest. We identified birds from their songs. We then checked whether each species occurred at the edge as often as expected if it simply came from the two neighbouring habitats.\nMost of the 34 common species we studied matched this prediction. Only two were found at edges more often than expected, and that evidence was weak. Many species strongly favoured one side, affecting whether they were at harvest edges. One species switched sides as trees regrew. Over time, birds at edges became more like those of the older forest, but still differed after 42 years. Edges did not hold more species than the habitats on either side.\nFor forest planners, this means birds near an edge can largely be predicted from the type and age of the forest on each side, rather than from a fixed “edge effect”. Because edge birds had not caught up with those of older forest after four decades, keeping older forest remains essential for species that depend on it."
+  },
+  {
+    "objectID": "projects/harvest-edges/index.html#the-question",
+    "href": "projects/harvest-edges/index.html#the-question",
+    "title": "Do harvest edges hold a bird community of their own?",
+    "section": "The question",
+    "text": "The question\nHarvest edges are everywhere in the managed boreal, and planners are asked to account for them on top of the area actually cut. But most of what we know about edges comes from forests that meet farmland, where the contrast is sharp and permanent. Boreal cutblocks grow back, and the contrast closes with them.\nTwo explanations usually get bundled together. Under an ecotonal effect, the boundary has properties of its own that birds are drawn to or avoid. Under an adjacency effect, a bird is at the edge simply because part of the area sampled there is the habitat it already prefers. These imply different management: the first makes edge configuration a lever in its own right, the second makes it a consequence of what you put on either side. Separating them needs an explicit expectation for what an edge should hold if nothing special were happening there — and most designs, which compare the edge to the forest interior alone, do not have one."
+  },
+  {
+    "objectID": "projects/harvest-edges/index.html#what-i-did",
+    "href": "projects/harvest-edges/index.html#what-i-did",
+    "title": "Do harvest edges hold a bird community of their own?",
+    "section": "What I did",
+    "text": "What I did\n189 transects across boreal and hemiboreal Alberta, each crossing a harvest edge 1 to 42 years old, with roughly half beside aspen-dominated and half beside spruce-dominated mature forest. Three autonomous recorders per transect: 150 m into the cut, at the boundary, and 150 m into the mature forest. Detections were truncated to a 150 m radius — the largest that keeps the two interior samples from overlapping each other.\nThe species-level model is a Bayesian multi-species occupancy model for the 34 passerines detected at 5% or more of transects, fitted in Stan, with three latent factors for residual associations among species. It uses a complementary log–log link, which puts the linear predictor on the log-intensity scale, and that is what makes the test possible: intensities average, occupancy probabilities do not. Because the edge recorder sits on the boundary, about half its sampling area lies in each stand, so the adjacency-only expectation for the edge is the mean of the two interior intensities on the same transect. The edge coefficient is then the departure from that expectation, and its interaction with stand age is how that departure changes as the cut regenerates.\n\n\n\nAdjacency (a) and edge departure (b) on the same scale, with time since harvest (c) and the two interactions (d, e). Black intervals exclude zero. The two panels are the whole argument: species differ strongly in which side they prefer, and barely at all in their response to the boundary itself."
+  },
+  {
+    "objectID": "projects/harvest-edges/index.html#adjacency-not-ecotone",
+    "href": "projects/harvest-edges/index.html#adjacency-not-ecotone",
+    "title": "Do harvest edges hold a bird community of their own?",
+    "section": "Adjacency, not ecotone",
+    "text": "Adjacency, not ecotone\nOf the 34 species, 22 had a credible edge response, and 21 of those were adjacency. Nine were associated with the mature forest — most strongly Canada Warbler, Golden-crowned Kinglet and Black-throated Green Warbler — and seven with the cut, led by Alder Flycatcher, Orange-crowned Warbler and Clay-colored Sparrow. The typical adjacency effect was about 4.6 times the size of a typical edge departure, and species varied about six times more in the first than in the second.\nOnly two species departed credibly from the adjacency expectation: Tennessee Warbler, at roughly 1.5 times the expected occurrence intensity, and Yellow-rumped Warbler, whose departure grew with stand age. Both were sensitive to the prior on the edge coefficients and did not survive tighter priors or hierarchical pooling, so I report them as weak evidence rather than a result. Conclusions held when the harvest share of the edge sampling area was varied from 40% to 60%.\n\n\n\nFour species with distinct patterns. Alder Flycatcher is harvest-associated with no edge departure; Tennessee and Yellow-rumped Warbler carry the two credible departures; Ovenbird reverses which side of the boundary it prefers as the canopy closes."
+  },
+  {
+    "objectID": "projects/harvest-edges/index.html#what-regeneration-changes",
+    "href": "projects/harvest-edges/index.html#what-regeneration-changes",
+    "title": "Do harvest edges hold a bird community of their own?",
+    "section": "What regeneration changes",
+    "text": "What regeneration changes\nNine species shifted which side they favoured as stands aged, seven toward the forest and two toward the cut. Ovenbird reversed outright: it preferred mature forest beside young harvests, then overtook that preference in the regenerating stand after about twenty years, as the canopy closed.\nAt the community level, edge assemblages started out harvest-like and became forest-like with regeneration, while the contrast between the two adjoining stands shrank. They never converged: dissimilarity between the cut and the mature forest was still 0.51 at 42 years. Edges did not hold more species than the stands on either side — diversity there was intermediate, and declined with regeneration along with the cut, while mature-forest interiors stayed roughly flat.\n\n\n\nAbundance-weighted dissimilarity (Hill q = 2) for each pair of positions. The edge trades places: more like the cut when the cut is young, more like the forest once it has grown back, with the two stands still well apart after four decades.\n\n\n\n\nTechnical detail — the adjacency null on the log-intensity scale\n\nThe cloglog link gives ψ = 1 − exp(−λ), so the linear predictor is log λ, the expected number of individuals in the sampling area. The adjacency contrast is split symmetrically around the two interiors, and the edge expectation is the mean of the two intensities — an average over counts, not over probabilities.\n// Harvest and forest interiors: the adjacency contrast, split symmetrically\neta_harvest = alpha[s] + b_tsh[s] * tsh[j]\n              + b_H[s] * spruce_H[j] + b_F[s] * spruce_F[j]\n              + Lambda[s] * f[j]\n              - 0.5 * (b_adj[s] + b_adj_tsh[s] * tsh[j]);\n\neta_forest  = alpha[s] + b_tsh[s] * tsh[j]\n              + b_H[s] * spruce_H[j] + b_F[s] * spruce_F[j]\n              + Lambda[s] * f[j]\n              + 0.5 * (b_adj[s] + b_adj_tsh[s] * tsh[j]);\n\n// Edge: log((lambda_harvest + lambda_forest) / 2), then the departure from it\neta_edge    = log_sum_exp(eta_harvest, eta_forest) - log(2)\n              + b_edge[s] + b_edge_tsh[s] * tsh[j];\nb_edge of zero means the edge holds exactly what the two adjoining stands predict. Intercepts, adjacency terms and detection coefficients are partially pooled toward a community mean; the two departure coefficients are given independent normal(0, 0.5) priors instead, so that a community-level edge response cannot be borrowed into species with few detections.\n\n\n\nCode\nData (Borealis)\nStan · cmdstanr · glmmTMB\n189 transects · 1–42 years post-harvest\nUnder review, Journal of Applied Ecology\n\n\nLebeuf-Taylor, Lebeuf-Taylor & Bayne — under review."
+  },
+  {
+    "objectID": "projects/sound-truncation/index.html",
+    "href": "projects/sound-truncation/index.html",
+    "title": "A microphone in a clearcut hears farther than one in the forest",
+    "section": "",
+    "text": "In plain terms Sound travels farther through an open, harvested stand than through dense forest. So a recorder in a cutblock is effectively listening to a much larger patch of ground than an identical recorder under a closed canopy — even though we treat the two as if they were the same survey.\nThat means a comparison between harvested and unharvested stands is partly a comparison of how much area each microphone covered. I modelled how loud a song is by the time it reaches the recorder, used that to estimate how far away each bird was, and threw out everything beyond a fixed radius so that every site covered the same area.\nThe result was not a small correction. Before the fix, retained trees appeared to do nothing for bird abundance. After it, the positive response was clear. The original conclusion was an artefact of unequal listening areas."
+  },
+  {
+    "objectID": "projects/sound-truncation/index.html#the-question",
+    "href": "projects/sound-truncation/index.html#the-question",
+    "title": "A microphone in a clearcut hears farther than one in the forest",
+    "section": "The question",
+    "text": "The question\nA microphone in an open harvested stand hears farther than one under closed canopy. If we use unlimited-radius counts, we sample different areas at different sites and mix the treatment effect with the effect of survey area."
+  },
+  {
+    "objectID": "projects/sound-truncation/index.html#what-i-did",
+    "href": "projects/sound-truncation/index.html#what-i-did",
+    "title": "A microphone in a clearcut hears farther than one in the forest",
+    "section": "What I did",
+    "text": "What I did\nI modelled how song amplitude declines with distance as a function of forest structure and song frequency. I then used the fitted relationship to estimate the distance of each detection and limit all surveys to the same radius.\n\n\n\n\nUnlimited-radius surveys sample unequal areas across stand types.\n\n\n\n\n\nAmplitude–distance relationships underpinning the truncation."
+  },
+  {
+    "objectID": "projects/sound-truncation/index.html#what-we-found",
+    "href": "projects/sound-truncation/index.html#what-we-found",
+    "title": "A microphone in a clearcut hears farther than one in the forest",
+    "section": "What we found",
+    "text": "What we found\n\n\n\n\nA. Before truncation — no detectable response.\n\n\n\n\n\nB. After truncation — the response is revealed.\n\n\n\n\nThe analytical choice changed the conclusion. Retained trees appeared to have little effect on bird abundance before truncation; after truncation, the positive response of forest birds was clear.\n\n\n\nPaper\nPython package\nAttenuation theory notebook\nTruncation notebook\nR · Python\n\n\nLebeuf-Taylor, Knight & Bayne — Ornithological Applications 127(1), 2025."
+  },
+  {
+    "objectID": "projects/understory-protection/index.html",
+    "href": "projects/understory-protection/index.html",
+    "title": "Does spruce retention keep old-forest birds around?",
+    "section": "",
+    "text": "In plain terms Conventional logging takes almost everything. Understory protection harvest is a compromise: the machines remove the large commercial trees but drive on protected trails and leave the small trees and shrubs below standing, so the forest underneath survives the cut. The hope is that birds which need old forest will tolerate it.\nI used eleven years of audio recordings from 162 locations to ask whether that hope holds up. For most species it does — these stands keep supporting birds over time. But Brown Creeper, the species most tied to old forest, declined everywhere, including in untouched old forest. A gentler harvest is not the same thing as leaving the forest alone."
+  },
+  {
+    "objectID": "projects/understory-protection/index.html#the-question",
+    "href": "projects/understory-protection/index.html#the-question",
+    "title": "Does spruce retention keep old-forest birds around?",
+    "section": "The question",
+    "text": "The question\nWe have eleven years of autonomous recordings from 162 sites across 54 harvest blocks, but not every site was visited every year, and detectability varies among species. We wanted to know whether understory-protection harvest maintains old-forest songbirds over time. That meant separating real changes in occupancy from missed detections, for six species, while accounting for irregular survey intervals."
+  },
+  {
+    "objectID": "projects/understory-protection/index.html#what-i-did",
+    "href": "projects/understory-protection/index.html#what-i-did",
+    "title": "Does spruce retention keep old-forest birds around?",
+    "section": "What I did",
+    "text": "What I did\nI built a Bayesian multi-species dynamic occupancy model in Stan. It estimates initial occupancy, colonisation, and persistence, with effects of time since harvest, distance to edge, site clusters, and temporal variation. Community-level hyperpriors partially pool information across species, and understory height enters only for treated sites.\nBecause Stan cannot sample discrete latent states, I marginalised occupancy with a forward algorithm. Composing annual transition matrices across years without surveys lets the model handle irregular intervals directly.\n\n\n\nPosterior occupancy trajectories, 2015–2025, for each species under old forest (OF), understory protection (UP), and conventional low-retention harvest (CLH). Bands are 95% credible intervals. Brown Creeper (BRCR) declines across all treatments; Winter Wren (WIWR) converges; Tennessee Warbler (TEWA) tracks old forest closely under UP."
+  },
+  {
+    "objectID": "projects/understory-protection/index.html#from-sites-to-the-landscape",
+    "href": "projects/understory-protection/index.html#from-sites-to-the-landscape",
+    "title": "Does spruce retention keep old-forest birds around?",
+    "section": "From sites to the landscape",
+    "text": "From sites to the landscape\nI then used the posterior estimates to project occupied-habitat equivalent for Brown Creeper across the managed landbase under alternative understory-protection scenarios. The projections carry the model uncertainty into the comparison instead of relying on point estimates.\n\n\n\nBrown Creeper occupied-habitat equivalent projected over 22 years under current practice (S1), no understory protection (S2), and maximum implementation (S3).\n\n\n\n\nTechnical detail — compound transitions and the forward recursion\n\n// Compose annual transitions across unsurveyed years into one transition matrix\nfor (t in (yr_prev + 1):yr) {\n  real phi_t = inv_logit(alpha_phi[sp] + beta_tsh_phi[sp, trt] * tsh[s, t]\n                         + beta_dte[sp, trt] * dte[s]\n                         + species_year_effect_phi[sp, trt, t]\n                         + cluster_effect[sp, clust]);\n  real gam_t = inv_logit(alpha_gam[sp] + beta_tsh_gam[sp, trt] * tsh[s, t]\n                         + beta_dte[sp, trt] * dte[s]\n                         + species_year_effect_gam[sp, trt, t]\n                         + cluster_effect[sp, clust]);\n\n  array[2, 2] real log_trans_t;\n  log_trans_t[1, 1] = log1m(gam_t);   log_trans_t[1, 2] = log(gam_t);\n  log_trans_t[2, 1] = log1m(phi_t);   log_trans_t[2, 2] = log(phi_t);\n\n  for (i in 1:2) for (j in 1:2)\n    log_trans_new[i, j] = log_sum_exp(log_trans_compound[i, 1] + log_trans_t[1, j],\n                                      log_trans_compound[i, 2] + log_trans_t[2, j]);\n  log_trans_compound = log_trans_new;\n}\n\n// Forward recursion: marginalise the latent occupancy state\nlog_forward_new[1] = log_sum_exp(log_forward[1] + log_trans_compound[1, 1],\n                                 log_forward[2] + log_trans_compound[2, 1]) + log_p_data_z0;\nlog_forward_new[2] = log_sum_exp(log_forward[1] + log_trans_compound[1, 2],\n                                 log_forward[2] + log_trans_compound[2, 2]) + log_p_data_z1;\n\ntarget += log_sum_exp(log_forward[1], log_forward[2]);\n\n\n\nCode\nData (Borealis)\nStan · cmdstanr · loo\n162 sites · 2015–2025\nAccepted, Ecological Applications\n\n\nLebeuf-Taylor, Hart, Habib & Bayne — accepted, Ecological Applications."
+  }
+]

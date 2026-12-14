@@ -1,6 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://isabellelebtay.github.io/</loc>
+    <loc>https://isabellelebtay.github.io/posts/statistics-sandbox/index.html</loc>
+    <lastmod>2026-12-14T21:28:14.093Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/projects/stub-retention/index.html</loc>
+    <lastmod>2026-12-14T21:28:13.054Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/projects/scale-domains/index.html</loc>
+    <lastmod>2026-12-14T21:28:12.012Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/projects/classifier-counts/index.html</loc>
+    <lastmod>2026-12-14T21:28:10.565Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/software.html</loc>
+    <lastmod>2026-12-14T21:28:09.580Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/research.html</loc>
+    <lastmod>2026-12-14T21:28:08.543Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/index.html</loc>
+    <lastmod>2026-12-14T21:28:07.411Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/doing-science.html</loc>
+    <lastmod>2026-12-14T21:28:09.089Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/publications.html</loc>
+    <lastmod>2026-12-14T21:28:10.056Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/projects/harvest-edges/index.html</loc>
+    <lastmod>2026-12-14T21:28:11.331Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/projects/sound-truncation/index.html</loc>
+    <lastmod>2026-12-14T21:28:12.547Z</lastmod>
+  </url>
+  <url>
+    <loc>https://isabellelebtay.github.io/projects/understory-protection/index.html</loc>
+    <lastmod>2026-12-14T21:28:13.588Z</lastmod>
   </url>
 </urlset>
